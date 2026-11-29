@@ -1,7 +1,11 @@
 package scas.power.compact
 
-trait PowerProduct extends scas.power.ArrayPowerProduct[Int] {
+import scas.variable.Variable
+
+trait PowerProduct extends scas.power.convertable.ArrayPowerProduct[Int] {
   def shift: Int
+  def newInstance(variables: Variable*) = newInstance(shift, variables*)
+  def newInstance(shift: Int, variables: Variable*): PowerProduct
   val mask = (1 << (1 << shift)) - 1
   inline def drift(n: Int) = n + n / ((1 << (5 - shift)) - 1)
   override def length = (drift(nbvars - 1) >> (5 - shift)) + 1

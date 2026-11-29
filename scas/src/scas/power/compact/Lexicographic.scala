@@ -10,6 +10,8 @@ object Lexicographic {
   def apply[S : Conversion[Variable]](shift: Int)(variables: S*) = new Lexicographic(shift)(variables.map(~_)*)
 
   trait Impl extends PowerProduct {
+    def newInstance(shift: Int, variables: Variable*) = new Lexicographic(shift)(variables*)
+
     def compare(x: Array[Int], y: Array[Int]) = {
       var i = length
       while i > 0 do {

@@ -4,6 +4,8 @@ import scas.variable.Variable
 import scas.util.{Conversion, unary_~}
 
 open class DegreeLexicographic(val shift: Int)(val variables: Variable*) extends PowerProduct {
+  def newInstance(shift: Int, variables: Variable*) = new DegreeLexicographic(shift)(variables*)
+
   def compare(x: Array[Int], n: Int, y: Array[Int], m: Int) = {
     if x.deg(n) < y.deg(m) then return -1
     if x.deg(n) > y.deg(m) then return 1

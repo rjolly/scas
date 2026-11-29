@@ -5,7 +5,7 @@ import scala.reflect.ClassTag
 import scas.math.Numeric
 import scas.polynomial.tree.PolynomialWithGB.Element
 import scas.polynomial.ufd.growable.convertable.PolynomialOverFieldWithGB
-import scas.power.growable.convertable.{ArrayPowerProduct, Lexicographic}
+import scas.power.growable.convertable.{PowerProduct, Lexicographic}
 import scas.structure.commutative.Field
 import scas.util.{Conversion, unary_~}
 import scas.variable.Variable
@@ -29,7 +29,7 @@ object AlgebraicNumber {
   }
 
   abstract class Conv[C, N : {Numeric, ClassTag}](using PolynomialOverFieldWithGB[Element[C], C, N]) extends Impl[Element[C], C, N] with Field.Conv[Element[C][Array[N]]] {
-    def this(ring: Field[C])(pp: ArrayPowerProduct[N]) = this(using summon, summon, new scas.polynomial.tree.growable.convertable.PolynomialOverFieldWithGB(ring, pp))
+    def this(ring: Field[C])(pp: PowerProduct[N]) = this(using summon, summon, new scas.polynomial.tree.growable.convertable.PolynomialOverFieldWithGB(ring, pp))
     def this(degree: N)(ring: Field[C])(variables: Variable*) = this(ring)(new Lexicographic(degree)(variables*))
     def instance: Conv[C, N]
   }

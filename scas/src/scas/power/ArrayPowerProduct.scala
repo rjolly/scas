@@ -48,16 +48,6 @@ trait ArrayPowerProduct[N : {Numeric as numeric, ClassTag}] extends PowerProduct
     }
     z
   }
-  def convert(x: Array[N], from: ArrayPowerProduct[N], z: Array[N]) = {
-    val index = from.variables.map(a => variables.indexOf(a))
-    for i <- 0 until from.nbvars do if from.get(x)(i) > numeric.zero then {
-      val c = index(i)
-      assert (c > -1)
-      z.set(c, from.get(x)(i))
-    }
-    assert (z.deg >< from.deg(x))
-    z
-  }
   extension (x: Array[N]) {
     def multiply(y: Array[N]) = this.multiply(x, y, empty)
     def divide(y: Array[N]) = this.divide(x, y, empty)
@@ -71,7 +61,6 @@ trait ArrayPowerProduct[N : {Numeric as numeric, ClassTag}] extends PowerProduct
     }
     override def projection(n: Int) = super.projection(x)(n)
     def projection(n: Int, m: Int) = this.projection(x, n, m, empty)
-    def convert(from: ArrayPowerProduct[N]): Array[N] = this.convert(x, from, empty)
     def dependencyOnVariables = (for i <- 0 until nbvars if x.get(i) > numeric.zero yield i).toArray
     def toCode(level: Level, times: String) = {
       var s = "1"

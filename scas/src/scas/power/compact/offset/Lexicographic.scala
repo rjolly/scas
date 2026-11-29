@@ -4,6 +4,8 @@ import scas.variable.Variable
 import scas.util.{Conversion, unary_~}
 
 open class Lexicographic(val shift: Int)(val variables: Variable*) extends PowerProduct {
+  def newInstance(shift: Int, variables: Variable*) = new Lexicographic(shift)(variables*)
+
   def compare(x: Array[Int], n: Int, y: Array[Int], m: Int) = {
     val k = n * length
     val l = m * length

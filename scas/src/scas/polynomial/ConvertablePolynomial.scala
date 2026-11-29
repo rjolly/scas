@@ -1,10 +1,10 @@
 package scas.polynomial
 
 import scala.compiletime.deferred
-import scas.power.convertable.ArrayPowerProduct
+import scas.power.convertable.PowerProduct
 
 trait ConvertablePolynomial[T, C, N] extends Polynomial[T, C, Array[N]] {
-  given pp: ArrayPowerProduct[N] = deferred
-  def newInstance(pp: ArrayPowerProduct[N]): ConvertablePolynomial[T, C, N]
-  extension (x: T) def convert(from: ArrayPowerProduct[N]) = x.map((s, a) => (s.convert(from), a)).sort
+  given pp: PowerProduct[N] = deferred
+  def newInstance(pp: PowerProduct[N]): ConvertablePolynomial[T, C, N]
+  extension (x: T) def convert(from: PowerProduct[N]) = x.map((s, a) => (s.convert(from), a)).sort
 }

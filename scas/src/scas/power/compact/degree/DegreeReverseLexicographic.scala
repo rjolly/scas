@@ -4,6 +4,8 @@ import scas.variable.Variable
 import scas.util.{Conversion, unary_~}
 
 open class DegreeReverseLexicographic(val shift: Int)(val variables: Variable*) extends ReversePowerProduct {
+  def newInstance(shift: Int, variables: Variable*) = new DegreeReverseLexicographic(shift)(variables*)
+
   def compare(x: Array[Int], y: Array[Int]) = {
     if x.deg < y.deg then return -1
     if x.deg > y.deg then return 1
