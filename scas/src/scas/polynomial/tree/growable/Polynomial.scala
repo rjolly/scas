@@ -5,6 +5,6 @@ import scas.structure.Ring
 import scas.polynomial.TreePolynomial
 import TreePolynomial.Element
 
-class Polynomial[C : Ring, M : PowerProduct] extends TreePolynomial[C, M] with scas.polynomial.growable.Polynomial[Element[C, M], C, M] with Ring.Conv[Element[C, M]] {
+class Polynomial[C : Ring, M : PowerProduct] extends TreePolynomial[C, M] with scas.polynomial.GrowablePolynomial[Element[C, M], C, M] with Ring.Conv[Element[C, M]] {
   given instance: Polynomial[C, M] = this
 }
