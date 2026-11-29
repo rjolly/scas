@@ -1,4 +1,4 @@
-package scas.power.growable.splitable
+package scas.power.growable.convertable
 
 import scala.reflect.ClassTag
 import scas.math.Numeric

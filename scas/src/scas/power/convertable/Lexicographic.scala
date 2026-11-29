@@ -1,4 +1,4 @@
-package scas.power.splitable
+package scas.power.convertable
 
 import scala.reflect.ClassTag
 import scas.math.Numeric

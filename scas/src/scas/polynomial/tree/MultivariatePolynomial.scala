@@ -2,7 +2,7 @@ package scas.polynomial.tree
 
 import scala.reflect.ClassTag
 import scas.math.Numeric
-import scas.power.splitable.{ArrayPowerProduct, Lexicographic}
+import scas.power.convertable.{ArrayPowerProduct, Lexicographic}
 import scas.structure.commutative.{UniqueFactorizationDomain, Field}
 import scas.variable.Variable
 import scas.util.{Conversion, unary_~}

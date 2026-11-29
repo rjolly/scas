@@ -1,4 +1,4 @@
-package scas.power.splitable
+package scas.power.convertable
 
 import scas.variable.Variable
 
