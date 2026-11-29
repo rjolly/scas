@@ -1,3 +1,3 @@
 package scas.polynomial.ufd.growable
 
-trait PolynomialWithGB[T[M], C, M] extends PolynomialOverUFD[T[M], C, M] with scas.polynomial.ufd.PolynomialWithGB[T, C, M]
+trait PolynomialWithGB[T[N], C, N] extends PolynomialOverUFD[T[Array[N]], C, N] with scas.polynomial.ufd.convertable.PolynomialWithGB[T, C, N]

@@ -5,9 +5,9 @@ import scas.polynomial.ufd.growable.PolynomialOverUFD
 import scas.variable.Variable
 import scas.base.BigInteger
 
-class PolyParsers(using PolynomialOverUFD[Poly, BigInteger, Array[Int]]) extends UFDParsers[Poly] {
+class PolyParsers(using PolynomialOverUFD[Poly, BigInteger, Int]) extends UFDParsers[Poly] {
   def this(dummy: Boolean, variables: Variable*) = this(using Poly(variables*))
-  override given structure: PolynomialOverUFD[Poly, BigInteger, Array[Int]] = summon
+  override given structure: PolynomialOverUFD[Poly, BigInteger, Int] = summon
   def variables = structure.pp.variables
   def generator: Parser[Poly] = Var.parser ^^ { generator(_) }
   def generator(a: Variable) = {

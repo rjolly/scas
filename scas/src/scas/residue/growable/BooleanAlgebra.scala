@@ -3,23 +3,24 @@ package scas.residue.growable
 import scala.reflect.ClassTag
 import scas.math.Numeric
 import scas.polynomial.{GrowablePolynomial => Polynomial}
-import scas.power.growable.{ArrayPowerProduct, Lexicographic}
+import scas.power.growable.{PowerProduct, Lexicographic}
 import scas.variable.Variable
 import scas.base.{BigInteger, Boolean}
 import BigInteger.given
-import BooleanAlgebra.Impl
-import scas.residue.BooleanAlgebra.Element
+import BooleanAlgebra.{Impl, Element}
 
-open class BooleanAlgebra[N : {Numeric, ClassTag}](using Polynomial[Element[Array[N]], Boolean, Array[N]]) extends Impl[Array[N]] {
-  def this(pp: ArrayPowerProduct[N]) = this(using summon, summon, new scas.polynomial.tree.growable.Polynomial(using Boolean, pp))
+open class BooleanAlgebra[N : {Numeric, ClassTag}](using Polynomial[Element[N], Boolean, N]) extends Impl[N] {
+  def this(pp: PowerProduct[N]) = this(using summon, summon, new scas.polynomial.tree.growable.Polynomial(Boolean, pp))
   def this(degree: N)(variables: Variable*) = this(new Lexicographic(degree)(variables*))
 }
 
 object BooleanAlgebra {
-  trait Impl[M] extends scas.residue.BooleanAlgebra.Impl[M] with Residue[Element[M], Boolean, M] {
+  trait Impl[N] extends scas.residue.BooleanAlgebra.Impl[Array[N]] with Residue[Element[N], Boolean, N] {
     override def extend(variables: Variable*): Unit = {
       super.extend(variables*)
       update(generators.drop(ring.pp.variables.length - variables.length).map(_.defining)*)
     }
   }
+
+  type Element[N] = scas.residue.BooleanAlgebra.Element[Array[N]]
 }

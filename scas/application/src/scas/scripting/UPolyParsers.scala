@@ -3,7 +3,7 @@ package scas.scripting
 import Parsers.*
 import scala.annotation.nowarn
 import scala.compiletime.deferred
-import scas.polynomial.ufd.growable.convertable.PolynomialOverUFD
+import scas.polynomial.ufd.growable.PolynomialOverUFD
 import scas.base.Rational
 
 class UPolyParsers(using PolynomialOverUFD[UPoly, Rational, Int]) extends UFDParsers[UPoly] {

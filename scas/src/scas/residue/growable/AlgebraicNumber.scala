@@ -6,7 +6,7 @@ import scas.math.Numeric
 import scas.polynomial.TreePolynomial.Element
 import scas.polynomial.ufd.growable.PolynomialWithModInverse
 import scas.polynomial.tree.growable.PolynomialOverFieldWithGB
-import scas.power.growable.{ArrayPowerProduct, Lexicographic}
+import scas.power.growable.{PowerProduct, Lexicographic}
 import scas.structure.commutative.Field
 import scas.util.{Conversion, unary_~}
 import scas.variable.Variable
@@ -19,8 +19,8 @@ class AlgebraicNumber[C, N : {Numeric, ClassTag}](degree: N)(ring: Field[C])(var
 object AlgebraicNumber {
   def apply[C, N : {Numeric, ClassTag}, S : Conversion[Variable]](degree: N)(ring: Field[C])(s: S*) = new AlgebraicNumber(degree)(ring)(s.map(~_)*)
 
-  trait Impl[T, C, M] extends scas.residue.AlgebraicNumber.Impl[T, C, M] with Residue[T, C, M] {
-    given ring: PolynomialWithModInverse[T, C, M] = deferred
+  trait Impl[T, C, N] extends scas.residue.AlgebraicNumber.Impl[T, C, Array[N]] with Residue[T, C, N] {
+    given ring: PolynomialWithModInverse[T, C, N] = deferred
     override def generator(a: Variable, c: T => T) = {
       if variables.contains(a) then generator(variables.indexOf(a))
       else {
@@ -31,14 +31,14 @@ object AlgebraicNumber {
       }
     }
 
-    extension (ring: PolynomialWithModInverse[T, C, M]) def apply(s: T*) = {
+    extension (ring: PolynomialWithModInverse[T, C, N]) def apply(s: T*) = {
       same(s*)
       this
     }
   }
 
-  abstract class Conv[C, N : {Numeric, ClassTag}](using PolynomialWithModInverse[Element[C, Array[N]], C, Array[N]]) extends Impl[Element[C, Array[N]], C, Array[N]] with Field.Conv[Element[C, Array[N]]] {
-    def this(ring: Field[C])(pp: ArrayPowerProduct[N]) = this(using summon, summon, new PolynomialOverFieldWithGB(using ring, pp))
+  abstract class Conv[C, N : {Numeric, ClassTag}](using PolynomialWithModInverse[Element[C, Array[N]], C, N]) extends Impl[Element[C, Array[N]], C, N] with Field.Conv[Element[C, Array[N]]] {
+    def this(ring: Field[C])(pp: PowerProduct[N]) = this(using summon, summon, new PolynomialOverFieldWithGB(ring, pp))
     def this(degree: N)(ring: Field[C])(variables: Variable*) = this(ring)(new Lexicographic(degree)(variables*))
     def instance: Conv[C, N]
   }

@@ -1,4 +1,4 @@
-package scas.residue.growable.convertable
+package scas.residue.growable
 
 import scas.base.{BigInteger, Rational, Complex}
 import BigInteger.given

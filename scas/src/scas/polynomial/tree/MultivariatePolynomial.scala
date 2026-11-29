@@ -2,14 +2,14 @@ package scas.polynomial.tree
 
 import scala.reflect.ClassTag
 import scas.math.Numeric
-import scas.power.convertable.{ArrayPowerProduct, Lexicographic}
+import scas.power.convertable.{PowerProduct, Lexicographic}
 import scas.structure.commutative.{UniqueFactorizationDomain, Field}
 import scas.variable.Variable
 import scas.util.{Conversion, unary_~}
 import scas.polynomial.TreePolynomial
 import MultivariatePolynomial.{Impl, Element}
 
-abstract class MultivariatePolynomial[C, N : {Numeric, ClassTag}](using UniqueFactorizationDomain[C], ArrayPowerProduct[N]) extends Impl[C, N] with UniqueFactorizationDomain.Conv[Element[N][C]] {
+abstract class MultivariatePolynomial[C, N : {Numeric, ClassTag}](using UniqueFactorizationDomain[C], PowerProduct[N]) extends Impl[C, N] with UniqueFactorizationDomain.Conv[Element[N][C]] {
   def this(degree: N)(ring: UniqueFactorizationDomain[C])(variables: Variable*) = this(using summon, summon, ring, new Lexicographic(degree)(variables*))
   given instance: MultivariatePolynomial[C, N] = this
 }

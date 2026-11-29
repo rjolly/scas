@@ -9,5 +9,5 @@ import scas.base.BigInteger
 type Poly = Element[BigInteger, Array[Int]]
 
 object Poly {
-  def apply(variables: Variable*) = new PolynomialWithGB(using BigInteger, new Lexicographic(0)(variables*))
+  def apply(variables: Variable*) = new PolynomialWithGB(BigInteger, new Lexicographic(0)(variables*))
 }

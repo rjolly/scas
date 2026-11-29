@@ -4,17 +4,17 @@ import Parsers.*
 import scala.annotation.nowarn
 import scas.variable.Variable
 import scas.factors.BooleanAlgebra
-import scas.residue.BooleanAlgebra.Element
+import scas.residue.growable.BooleanAlgebra.Element
 
-class BAParsers(using BooleanAlgebra.Impl[Array[Int]]) extends BooleanRingParsers[Element[Array[Int]]] {
+class BAParsers(using BooleanAlgebra.Impl[Int]) extends BooleanRingParsers[Element[Int]] {
   def this(dummy: Boolean) = this(using BooleanAlgebra(0)())
-  override given structure: BooleanAlgebra.Impl[Array[Int]] = summon
+  override given structure: BooleanAlgebra.Impl[Int] = summon
   def variables = structure.ring.pp.variables
   @nowarn("msg=match may not be exhaustive")
-  def function: Parser[Element[Array[Int]]] = ("mod") ~ ("(" ~> expr) ~ rep("," ~> expr) <~ ")" ^^ {
+  def function: Parser[Element[Int]] = ("mod") ~ ("(" ~> expr) ~ rep("," ~> expr) <~ ")" ^^ {
     case "mod" ~ expr ~ list => structure.mod(expr, list*)
   }
-  def generator: Parser[Element[Array[Int]]] = Var.parser ^^ { generator(_) }
+  def generator: Parser[Element[Int]] = Var.parser ^^ { generator(_) }
   def generator(a: Variable) = {
     if variables.contains(a) then structure.generator(variables.indexOf(a))
     else {
@@ -22,5 +22,5 @@ class BAParsers(using BooleanAlgebra.Impl[Array[Int]]) extends BooleanRingParser
       structure.generator(variables.length - 1)
     }
   }
-  def base: Parser[Element[Array[Int]]] = BooleanParsers().base ^^ { structure(_) } | function | generator | "(" ~> expr <~ ")"
+  def base: Parser[Element[Int]] = BooleanParsers().base ^^ { structure(_) } | function | generator | "(" ~> expr <~ ")"
 }
