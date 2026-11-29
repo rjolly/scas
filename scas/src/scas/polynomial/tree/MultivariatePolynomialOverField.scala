@@ -5,6 +5,7 @@ import scas.math.Numeric
 import scas.structure.commutative.{UniqueFactorizationDomain, Field}
 import scas.variable.Variable
 import scas.power.convertable.{PowerProduct, Lexicographic}
+import scas.polynomial.TreePolynomial
 import MultivariatePolynomial.Element
 import MultivariatePolynomialOverField.Impl
 
@@ -15,5 +16,5 @@ class MultivariatePolynomialOverField[C, N : {Numeric, ClassTag}](using Field[C]
 }
 
 object MultivariatePolynomialOverField {
-  trait Impl[C, N] extends MultivariatePolynomial.Impl[C, N] with scas.polynomial.ufd.MultivariatePolynomialOverField[Element[N], C, N]
+  trait Impl[C, N] extends TreePolynomial[C, Array[N]] with scas.polynomial.ufd.MultivariatePolynomialOverField[Element[N], C, N]
 }
