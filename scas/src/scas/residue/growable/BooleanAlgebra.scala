@@ -2,7 +2,7 @@ package scas.residue.growable
 
 import scala.reflect.ClassTag
 import scas.math.Numeric
-import scas.polynomial.{GrowablePolynomial => Polynomial}
+import scas.polynomial.{GrowablePolynomial as Polynomial}
 import scas.power.growable.{PowerProduct, Lexicographic}
 import scas.variable.Variable
 import scas.base.{BigInteger, Boolean}
