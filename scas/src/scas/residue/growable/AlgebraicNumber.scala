@@ -21,12 +21,15 @@ object AlgebraicNumber {
 
   trait Impl[T, C, N] extends scas.residue.AlgebraicNumber.Impl[T, C, Array[N]] with Residue[T, C, N] {
     given ring: PolynomialWithModInverse[T, C, N] = deferred
+    var pe = zero
     override def generator(a: Variable, c: T => T) = {
       if variables.contains(a) then generator(variables.indexOf(a))
       else {
         extend(a)
         val s = generator(variables.length - 1)
         update(c(s))
+        pe += s
+        update(mods.primitivize(pe)*)
         s
       }
     }
