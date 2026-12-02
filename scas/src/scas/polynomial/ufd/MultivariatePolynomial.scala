@@ -7,10 +7,8 @@ import scas.structure.commutative.UniqueFactorizationDomain
 
 trait MultivariatePolynomial[T[C], C, N] extends PolynomialOverUFD[T[C], C, Array[N]] with ConvertablePolynomial[T[C], C, N] {
   given pp: PowerProduct[N] = deferred
-  val take = pp.take(1)
-  val drop = pp.drop(1)
-  lazy val p = newInstance(ring, drop)
-  given s: MultivariatePolynomial[T, T[C], N] = newInstance(p, take)
+  lazy val d = newInstance(pp.drop(1))
+  given s: MultivariatePolynomial[T, T[C], N] = newInstance(d, pp.take(1))
   def newInstance: [C] => (UniqueFactorizationDomain[C], PowerProduct[N]) => MultivariatePolynomial[T, C, N]
   override def newInstance(pp: PowerProduct[N]): MultivariatePolynomial[T, C, N] = newInstance(ring, pp)
   def gcd1(x: T[C], y: T[C]): T[C]
@@ -24,10 +22,10 @@ trait MultivariatePolynomial[T[C], C, N] extends PolynomialOverUFD[T[C], C, Arra
   extension (x: T[C]) def convertTo: T[T[C]] = x.iterator.foldLeft(s.zero) { (l, r) =>
     val (m, c) = r
     val t = m.projection(0)
-    l + s(take.convert(t)(pp), p(drop.convert(m / t)(pp), c))
+    l + s(s.pp.convert(t)(pp), d(d.pp.convert(m / t)(pp), c))
   }
   extension (x: T[T[C]]) def convertFrom: T[C] = x.iterator.foldLeft(zero) { (l, r) =>
     val (m, c) = r
-    l + c.convert(drop)%* m.convert(take)
+    l + c.convert(d.pp)%* m.convert(s.pp)
   }
 }
