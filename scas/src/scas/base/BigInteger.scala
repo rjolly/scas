@@ -9,9 +9,9 @@ type BigInteger = java.math.BigInteger
 
 object BigInteger extends BigInteger.Impl with UniqueFactorizationDomain.Conv[BigInteger] {
   override given instance: BigInteger.type = this
-  given factors: IntegerFactors.type = IntegerFactors
   trait Impl extends EuclidianDomain[BigInteger] {
     given instance: BigInteger.Impl = deferred
+    given factors: IntegerFactors.Impl = IntegerFactors
     val self = this
     def fromInt(n: BigInteger) = n
     override val zero = this("0")
@@ -32,12 +32,12 @@ object BigInteger extends BigInteger.Impl with UniqueFactorizationDomain.Conv[Bi
         (q, r)
       }
       def nthrt(n: Int, dummy: Boolean) = {
-        if x.isZero then (zero, one) else if x.signum < 0 then {
+        if x.isZero then (zero, factors.one) else if x.signum < 0 then {
           val (a, b) = (-x).nthrt(n, dummy)
-          if n % 2 == 0 then (a, -b) else (-a ,b)
+          if n % 2 == 0 then (a, factors.minusOne * b) else (-a, b)
         } else {
           val (a, b) = factors(x, false).nthrt(n, dummy)
-          (a.expand, b.expand)
+          (a.expand, b)
         }
       }
       override def nthrt(n: Int) = if n == 2 then sqrt(x) else super.nthrt(x)(n)

@@ -1,6 +1,7 @@
 package scas.structure.commutative
 
 import scas.structure.NotQuiteField
+import scas.factors.Factors.Element
 import scas.util.{Conversion, unary_~}
 import scas.base.BigInteger.given
 import scas.base.Rational
@@ -28,10 +29,10 @@ trait UniqueFactorizationDomain[T] extends NotQuiteField[T] {
     }
     def divideAndRemainder(y: T): (T, T)
     def factorOf(y: T) = (y % x).isZero
-    def nthrt(n: Int, dummy: Boolean): (T, T)
+    def nthrt(n: Int, dummy: Boolean): (T, Element[T, Int])
     def nthrt(n: Int): T = {
       val (a, b) = nthrt(n, false)
-      assert (b.isOne)
+      assert (b.isEmpty)
       a
     }
     inline def % [U: Conversion[T]](y: U) = x.remainder(~y)

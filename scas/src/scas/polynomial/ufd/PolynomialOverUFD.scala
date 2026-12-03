@@ -51,15 +51,15 @@ trait PolynomialOverUFD[T, C, M] extends Polynomial[T, C, M] with UniqueFactoriz
     def divideRight(c: C) = x.map((s, a) => (s, a / c))
     def %/ (c: C) = x.divideRight(c)
 
-    def nthrt(n: Int, dummy: Boolean) = if x.isZero then (zero, one) else {
+    def nthrt(n: Int, dummy: Boolean) = if x.isZero then (zero, factors.one) else {
       val (c, p) = contentAndPrimitivePart(x)
       if c.isOne then {
         val (a, b) = factors(x, false).nthrt(n, dummy)
-        (a.expand, b.expand)
+        (a.expand, b)
       } else {
         val (a, b) = p.nthrt(n, dummy)
         val (e, d) = c.nthrt(n, dummy)
-        (a * e, b * d)
+        (a * e, b * d.map((a, b) => (this(a), b)))
       }
     }
     def coefficients(y: T): List[T] = coefficients(y, Nil)

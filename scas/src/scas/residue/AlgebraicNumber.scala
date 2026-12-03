@@ -23,6 +23,7 @@ object AlgebraicNumber {
 
   trait Impl[T, C, M] extends ResidueOverUFD.Impl[T, C, M] with Field[T] {
     given ring: PolynomialWithModInverse[T, C, M] = deferred
+    def factors = ring.factors
     def variables = ring.pp.variables
     def generator(a: Variable, c: T => T): T = {
       assert (variables.contains(a))
@@ -30,8 +31,9 @@ object AlgebraicNumber {
     }
     extension (x: T) def nthrt(n: Int, dummy: Boolean) = {
       val (a, b) = ring.nthrt(x)(n, dummy)
-      if b.isOne then (a, b) else (a * generator(if n == 2 then Variable.sqrt(b) else Variable.pow(b, inverse(n)), s => b - s \ n), one)
+      (a * factors.expand(b.map((a, b) => (generator(this.nthrt(a, n), s => a - s \ n), b))), factors.one)
     }
+    def nthrt(x: T, n: Int) = if n == 2 then Variable.sqrt(x) else Variable.pow(x, inverse(n))
     def solve(equ: T, x: T, n: Int) = {
       val s = ring.coefficients(equ)(x)
       generator(Variable.solve(equ, x, fromInt(n)), s => equ.substitute(x, s))

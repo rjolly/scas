@@ -25,7 +25,7 @@ class ModInteger(mod: BigInteger) extends Residue[Int, BigInteger] with Field[In
     override def isZero = x.signum == 0
     def nthrt(n: Int, dummy: Boolean) = {
       val (a, b) = int2bigInt(x).nthrt(n, dummy)
-      (this(a), this(b))
+      (this(a), b.map((a, b) => (this(a), b)))
     }
   }
   extension (a: Int) override def pow(b: BigInteger) = int2bigInt(a).modPow(b, mod).intValue
