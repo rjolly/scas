@@ -19,7 +19,19 @@ trait Residue[T : ClassTag, C, M] extends scas.structure.Residue[T, T] {
   def generator(n: Int) = ring.generator(n)
   def generators = ring.generators
   given coef2poly: [D: Conversion[C]] => (D => T) = ring.coef2poly
-  def update(s: T*): Unit = {
+  var ds = List.empty[T]
+  var sd = false
+  def suspend: Unit = {
+    sd = true
+  }
+  def resume: Unit = {
+    sd = false
+    update(ds*)
+    ds = List.empty
+  }
+  def update(s: T*): Unit = if sd then {
+    ds ++= s
+  } else {
     mods = ring.gb(mods ++ s)
   }
   @targetName("fromCoefficient") def apply(x: C) = ring(x)

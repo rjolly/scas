@@ -8,6 +8,12 @@ import Complex.Impl
 class ComplexNumber extends AlgebraicNumber.Conv(0)(Rational)() with Impl {
   given instance: ComplexNumber = this
   override def solve(equ: Complex, x: Complex, n: Int) = {
+    suspend
+    val r = solve(equ, x, n, false)
+    resume
+    r
+  }
+  def solve(equ: Complex, x: Complex, n: Int, dummy: Boolean) = {
     val s = ring.coefficients(equ)(x)
     s.length - 1 match {
       case 1 => linear(s(0) / s(1))
