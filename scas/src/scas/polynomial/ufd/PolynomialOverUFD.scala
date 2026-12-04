@@ -65,7 +65,7 @@ trait PolynomialOverUFD[T, C, M] extends Polynomial[T, C, M] with UniqueFactoriz
     def coefficients(y: T): List[T] = coefficients(y, Nil)
     @tailrec final def coefficients(y: T, a: List[T]): List[T] = if x.isZero then a else {
       val (q, r) = x.divideAndRemainder(y)
-      q.coefficients(y, r :: a)
+      q.coefficients(y, a ++ List(r))
     }
     def derivative(y: T) = x.coefficients(y).zipWithIndex.foldLeft(zero) { (l, r) =>
       val (p, n) = r
@@ -77,10 +77,7 @@ trait PolynomialOverUFD[T, C, M] extends Polynomial[T, C, M] with UniqueFactoriz
     }
   }
   def factorize(x: T) = factors(x)
-  def squarefree(x: T) = generators.foldLeft(x) { (l, r) =>
-    val a = l.derivative(r)
-    if a.isZero then l else l / primitivePart(gcd(l, a))
-  }
+  def squarefree(x: T) = x / generators.foldLeft(x)((l, r) => primitivePart(gcd(l, x.derivative(r))))
   def content(x: T) = {
     val c = x.iterator.foldLeft(ring.zero) { (l, r) =>
       val (_, a) = r
