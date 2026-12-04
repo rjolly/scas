@@ -6,7 +6,7 @@ import scala.reflect.ClassTag
 import scas.structure.{Ring, AlgebraOverRing}
 import scas.module.ArrayModule
 import scas.power.PowerProduct
-import scas.polynomial.gb.GBEngine
+import scas.polynomial.gb.{GBEngine, GMEngine}
 import Polynomial.{WithSugar, WithSignature}
 import scas.util.{Conversion, unary_~}
 import scas.variable.Variable
@@ -236,6 +236,7 @@ trait Polynomial[T : ClassTag, C, M] extends Ring[T] with AlgebraOverRing[T, C] 
   extension (xs: List[T]) {
     def gb: List[T] = xs.gb(false)
     def gb(tail: Boolean) = new GBEngine(tail)(this).gb(xs*)
+    def gm(tail: Boolean) = new GMEngine(tail)(this).gb(xs*)
     def suggb(fussy: Boolean, tail: Boolean) = sugar.gb(xs)(fussy, tail)
     def siggb(fussy: Boolean, tail: Boolean) = signature(xs.size).gb(xs)(fussy, tail)
     def reduce(dummy: Boolean): List[T] = xs.reduce(xs*)

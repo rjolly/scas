@@ -30,6 +30,7 @@ trait Residue[T : ClassTag, C, M] extends scas.structure.Residue[T, T] {
   extension (xs: List[T]) {
     def gb: List[T] = xs.gb(false)
     def gb(tail: Boolean) = ring.gb(mods ++ xs)(tail).filter(!_.isZero)
+    def gm(tail: Boolean) = ring.gm(mods ++ xs)(tail).filter(!_.isZero)
     def suggb(fussy: Boolean, tail: Boolean) = ring.suggb(mods ++ xs)(fussy, tail).filter(!_.isZero)
     def siggb(fussy: Boolean, tail: Boolean) = ring.siggb(mods ++ xs)(fussy, tail).filter(!_.isZero)
     def reduce(dummy: Boolean): List[T] = xs.reduce(xs*)
