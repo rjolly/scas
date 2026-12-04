@@ -63,9 +63,10 @@ object Variable {
     }
   }
 
-  def apply(name: String) = new Constant(name, 0)
+  def apply(name: String): Constant = this(name, 0)
   def apply(name: String, prime: Int, subscript: Int*) = Constant(name, prime, subscript*)
   def sqrt[T : Show](x: T) = Sqrt(x)
   def pow[T : Show](x: T, y: T) = Pow(x, y)
   def solve[T : Show](equ: T, x: T, n: T) = Solve(equ, x, n)
+  def technical(name: String, subscript: Int*) = TechnicalVariable(name, subscript*)
 }

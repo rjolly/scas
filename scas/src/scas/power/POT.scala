@@ -6,7 +6,7 @@ import POT.Impl
 
 open class POT[M : PowerProduct](using PowerProduct[Array[Int]]) extends Impl[M] {
   def this(factory: PowerProduct[M])(variables: Variable*) = this(using factory, new Lexicographic(0)(variables*))
-  def this(factory: PowerProduct[M])(name: String, dimension: Int) = this(factory)((for i <- 0 until dimension yield Variable(name, 0, i))*)
+  def this(factory: PowerProduct[M])(name: String, dimension: Int) = this(factory)((for i <- 0 until dimension yield Variable.technical(name, i))*)
 }
 
 object POT {
