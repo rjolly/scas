@@ -29,13 +29,11 @@ trait Residue[T : ClassTag, C, M] extends scas.structure.Residue[T, T] {
     update(ds*)
     ds = List.empty
   }
-  def update(s: T*): Unit = if sd then {
-    ds ++= s
-  } else {
+  def update(s: T*): Unit = {
     mods = ring.gb(mods ++ s)
   }
   @targetName("fromCoefficient") def apply(x: C) = ring(x)
-  def apply(x: T) = ring.remainder(x)(mods*)
+  def apply(x: T) = if sd then x else ring.remainder(x)(mods*)
   def unapply(x: T) = Some(x)
   def fromRing(x: T) = x
   def characteristic = ring.characteristic

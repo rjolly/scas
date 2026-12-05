@@ -11,7 +11,7 @@ class ComplexNumber extends AlgebraicNumber.Conv(0)(Rational)() with Impl {
     suspend
     val r = solve(equ, x, n, false)
     resume
-    r
+    this(r)
   }
   def solve(equ: Complex, x: Complex, n: Int, dummy: Boolean) = {
     val s = ring.coefficients(equ)(x)

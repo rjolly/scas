@@ -49,7 +49,7 @@ trait Quotient[T] extends Field[Element[T]] {
       val Element(nn, dd) = x
       val (a, b) = nn.nthrt(n, dummy)
       val (c, d) = dd.nthrt(n, dummy)
-      (Element(a, c), b.map((a, b) => (this(a), b)) ++ d.map((a, b) => (inverse(this(a)), b)))
+      (Element(a, c), b.map((a, b) => (this(a), b)) ++ d.map((a, b) => (this(a), -b)))
     }
     def signum = {
       val Element(n, _) = x

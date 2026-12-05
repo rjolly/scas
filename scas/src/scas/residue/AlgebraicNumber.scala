@@ -3,6 +3,7 @@ package scas.residue
 import scala.compiletime.deferred
 import scala.reflect.ClassTag
 import scas.math.Numeric
+import scas.factors.Factors
 import scas.polynomial.TreePolynomial.Element
 import scas.polynomial.ufd.PolynomialWithModInverse
 import scas.polynomial.tree.PolynomialOverFieldWithGB
@@ -31,7 +32,11 @@ object AlgebraicNumber {
     }
     extension (x: T) def nthrt(n: Int, dummy: Boolean) = {
       val (a, b) = ring.nthrt(x)(n, dummy)
-      (a * factors.expand(b.map((a, b) => (generator(this.nthrt(a, n), s => a - s \ n), b))), factors.one)
+      (a * expand(b.map((a, b) => (generator(this.nthrt(a, n), s => a - s \ n), b))), factors.one)
+    }
+    def expand(x: Factors.Element[T, Int]) = x.foldLeft(ring.one) { (l, r) =>
+      val (a, b) = r
+      l * a \ b
     }
     def nthrt(x: T, n: Int) = if n == 2 then Variable.sqrt(x) else Variable.pow(x, inverse(n))
     def solve(equ: T, x: T, n: Int) = {
