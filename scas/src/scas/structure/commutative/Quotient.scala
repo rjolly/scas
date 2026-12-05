@@ -14,7 +14,7 @@ trait Quotient[T] extends Field[Element[T]] {
   def apply(x: Element[T]) = {
     val Element(n, d) = x
     val c = ring.gcd(n, d)
-    val gcd = if d.signum == -c.signum then -c else c
+    val gcd = if d.signum < 0 then -c else c
     Element(n / gcd, d / gcd)
   }
   extension (x: Element[T]) {

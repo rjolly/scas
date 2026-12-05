@@ -17,14 +17,14 @@ object Squarefree {
     def empty = Map.empty[T, Int]
     override def apply(x: T) = if x.isZero then zero else {
       val (c, p) = ring.contentAndPrimitivePart(x)
-      if ring(c).isOne then this(p, false) else this(p) * fromRing(ring(c))
+      if ring(c).isOne then this(p, false) else this(p) * ring(c)
     }
     def apply(x: T, dummy: Boolean) = this(x, ring.squarefree(x), one, 0)
     @tailrec final def apply(x: T, y: T, map: Element[T, Int], n: Int): Element[T, Int] = {
       if x.isOne then map * fromRing(y) \ n
       else if y | x then this(x / y, y, map, n + 1)
       else {
-        val c = ring.primitivePart(ring.gcd(x, y))
+        val c = ring.gcd(x, y)
         this(x, c, map * fromRing(y / c) \ n, n)
       }
     }

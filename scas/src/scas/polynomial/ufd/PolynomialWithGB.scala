@@ -18,7 +18,7 @@ trait PolynomialWithGB[T[M], C, M](using ClassTag[T[M]]) extends PolynomialOverU
       Array(q, 0, 1)
     )
     val Array(_, u, v) = list.last
-    (p / v)%* ring.gcd(a, b)
+    primitivePart(p / v)%* ring.gcd(a, b)
   }
 }
 

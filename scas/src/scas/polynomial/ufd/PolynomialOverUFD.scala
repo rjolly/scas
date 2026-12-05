@@ -54,7 +54,7 @@ trait PolynomialOverUFD[T, C, M] extends Polynomial[T, C, M] with UniqueFactoriz
     def nthrt(n: Int, dummy: Boolean) = if x.isZero then (zero, factors.one) else {
       val (c, p) = contentAndPrimitivePart(x)
       if c.isOne then {
-        val (a, b) = factors(x, false).nthrt(n, dummy)
+        val (a, b) = factors(p, false).nthrt(n, dummy)
         (a.expand, b)
       } else {
         val (a, b) = p.nthrt(n, dummy)
@@ -77,14 +77,13 @@ trait PolynomialOverUFD[T, C, M] extends Polynomial[T, C, M] with UniqueFactoriz
     }
   }
   def factorize(x: T) = factors(x)
-  def squarefree(x: T) = x / generators.foldLeft(x)((l, r) => primitivePart(gcd(l, x.derivative(r))))
+  def squarefree(x: T) = x / generators.foldLeft(x)((l, r) => gcd(l, x.derivative(r)))
   def content(x: T) = {
     val c = x.iterator.foldLeft(ring.zero) { (l, r) =>
       val (_, a) = r
       ring.gcd(l, a)
     }
-    val d = ring.abs(c)
-    if x.signum < 0 then -d else d
+    if x.signum < 0 then -c else c
   }
   def contentAndPrimitivePart(x: T) = {
     if x.isZero then (ring.zero, zero) else {
