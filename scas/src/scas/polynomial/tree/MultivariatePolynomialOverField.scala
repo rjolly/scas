@@ -11,10 +11,9 @@ import MultivariatePolynomialOverField.Impl
 
 class MultivariatePolynomialOverField[C, N : {Numeric, ClassTag}](using Field[C], PowerProduct[N]) extends Impl[C, N] with UniqueFactorizationDomain.Conv[Element[N][C]] {
   def this(degree: N)(ring: Field[C])(variables: Variable*) = this(using summon, summon, ring, new Lexicographic(degree)(variables*))
-  def newInstance = [C] => (ring, pp) => new PolynomialWithSubresGCD(pp.one.deg)(ring)(pp.variables*)
   given instance: MultivariatePolynomialOverField[C, N] = this
 }
 
 object MultivariatePolynomialOverField {
-  trait Impl[C, N] extends TreePolynomial[C, Array[N]] with scas.polynomial.ufd.MultivariatePolynomialOverField[Element[N], C, N]
+  trait Impl[C, N : {Numeric as numeric, ClassTag}] extends PolynomialWithSubresGCD.Impl[C, N] with scas.polynomial.ufd.MultivariatePolynomialOverField[Element[N], C, N]
 }
