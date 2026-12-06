@@ -18,6 +18,8 @@ trait UniqueFactorizationDomain[T] extends NotQuiteField[T] {
     val Rational(n, d) = b
     a.nthrt(d.intValue()) \ n
   }
+  def factorize[U: Conversion[T]](x: U): Element[T, Int] = factorize(~x)
+  def factorize(x: T): Element[T, Int]
   extension (x: T) {
     def divide(y: T) = {
       val (q, _) = x /%y
@@ -29,11 +31,13 @@ trait UniqueFactorizationDomain[T] extends NotQuiteField[T] {
     }
     def divideAndRemainder(y: T): (T, T)
     def factorOf(y: T) = (y % x).isZero
-    def nthrt(n: Int, dummy: Boolean): (T, Element[T, Int])
-    def nthrt(n: Int): T = {
-      val (a, b) = nthrt(n, false)
-      assert (b.isEmpty)
-      a
+    def nthrt(n: Int): T = factorize(x).foldLeft(one) { (l, r) =>
+      val (a, m) = r
+      l * (if a.isZero then zero else if a >< -one && n % 2 == 1 then (if m % 2 == 1 then -one else one) else a.nthrt(n, m))
+    }
+    def nthrt(n: Int, m: Int) = {
+      assert (m % n == 0)
+      x \ (m / n)
     }
     inline def % [U: Conversion[T]](y: U) = x.remainder(~y)
     inline def /%[U: Conversion[T]](y: U) = x.divideAndRemainder(~y)

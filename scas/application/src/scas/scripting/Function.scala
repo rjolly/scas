@@ -16,8 +16,9 @@ object Function extends Field[Double => Double] {
     def multiply(y: Double => Double) = { a => x(a) * y(a) }
     override def divide(y: Double => Double) = { a => x(a) / y(a) }
     override def pow(b: BigInteger) = this.pow(x, { a => b.doubleValue() })
-    def nthrt(n: Int, dummy: Boolean) = (this.pow(x, (a: Double) => 1.0 / n), Map.empty)
+    override def nthrt(n: Int, m: Int) = this.pow(x, (a: Double) => 1.0 * m / n)
   }
+  def factorize(x: Double => Double) = Map(x -> 1)
   def inverse(x: Double => Double) = { a => 1 / x(a) }
   def identity = { (a: Double) => a }
   def sin(x: Double => Double) = { (a: Double) => Math.sin(x(a)) }

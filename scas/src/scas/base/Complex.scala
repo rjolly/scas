@@ -18,11 +18,6 @@ object Complex extends AlgebraicNumber.Conv(0)(Rational)() with Impl {
     override def conjugate(x: Complex) = real(x) - sqrt(-1) * imag(x)
     override def toString = "Complex"
     override def toMathML = "<complexes/>"
-    extension (x: Complex) override def nthrt(n: Int, dummy: Boolean) = if x.signum < 0 && n == 2 then {
-      val (a, _) = super.nthrt(-one)(n, dummy)
-      val (c, d) = (-x).nthrt(n, dummy)
-      (a * c, d)
-    } else super.nthrt(x)(n, dummy)
     sqrt(-1)
   }
   override def generator(a: Variable, c: Complex => Complex) = {

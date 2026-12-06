@@ -18,8 +18,8 @@ object Boolean extends Boolean.Impl with Field.Conv[Boolean] with BooleanRing.Co
       def add(y: Boolean) = x ^ y
       def subtract(y: Boolean) = x + y
       def multiply(y: Boolean) = x && y
-      def nthrt(n: Int, dummy: Boolean) = (x, Map.empty)
     }
+    def factorize(x: Boolean) = if x.isOne then Map.empty else Map(x -> 1)
     def inverse(x: Boolean) = x
     val characteristic = BigInteger("2")
     def equiv(x: Boolean, y: Boolean) = x == y

@@ -31,15 +31,6 @@ object BigInteger extends BigInteger.Impl with UniqueFactorizationDomain.Conv[Bi
         val Array(q, r) = x.divideAndRemainder(y)
         (q, r)
       }
-      def nthrt(n: Int, dummy: Boolean) = {
-        if x.isZero then (zero, factors.one) else if x.signum < 0 then {
-          val (a, b) = (-x).nthrt(n, dummy)
-          if n % 2 == 0 then (a, factors.minusOne * b) else (-a, b)
-        } else {
-          val (a, b) = factors(x, false).nthrt(n, dummy)
-          (a.expand, b)
-        }
-      }
       override def nthrt(n: Int) = if n == 2 then sqrt(x) else super.nthrt(x)(n)
     }
     def factorize(x: BigInteger) = factors(x)

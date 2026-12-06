@@ -45,16 +45,14 @@ trait Quotient[T] extends Field[Element[T]] {
       val Element(n, d) = x
       Element(n \ b, d \ b)
     }
-    def nthrt(n: Int, dummy: Boolean) = {
-      val Element(nn, dd) = x
-      val (a, b) = nn.nthrt(n, dummy)
-      val (c, d) = dd.nthrt(n, dummy)
-      (Element(a, c), b.map((a, b) => (this(a), b)) ++ d.map((a, b) => (this(a), -b)))
-    }
     def signum = {
       val Element(n, _) = x
       n.signum
     }
+  }
+  def factorize(x: Element[T]) = {
+    val Element(n, d) = x
+    ring.factorize(n).map((a, b) => (this(a), b)) ++ ring.factorize(d).map((a, b) => (this(a), -b))
   }
   def equiv(x: Element[T], y: Element[T]) = {
     val Element(a, b) = x

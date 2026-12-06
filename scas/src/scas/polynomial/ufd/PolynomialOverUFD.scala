@@ -51,17 +51,6 @@ trait PolynomialOverUFD[T, C, M] extends Polynomial[T, C, M] with UniqueFactoriz
     def divideRight(c: C) = x.map((s, a) => (s, a / c))
     def %/ (c: C) = x.divideRight(c)
 
-    def nthrt(n: Int, dummy: Boolean) = if x.isZero then (zero, factors.one) else {
-      val (c, p) = contentAndPrimitivePart(x)
-      if c.isOne then {
-        val (a, b) = factors(p, false).nthrt(n, dummy)
-        (a.expand, b)
-      } else {
-        val (a, b) = p.nthrt(n, dummy)
-        val (e, d) = c.nthrt(n, dummy)
-        (a * e, b * d.map((a, b) => (this(a), b)))
-      }
-    }
     def coefficients(y: T): List[T] = coefficients(y, Nil)
     @tailrec final def coefficients(y: T, a: List[T]): List[T] = if x.isZero then a else {
       val (q, r) = x.divideAndRemainder(y)
@@ -76,7 +65,10 @@ trait PolynomialOverUFD[T, C, M] extends Polynomial[T, C, M] with UniqueFactoriz
       l + p * z \ n
     }
   }
-  def factorize(x: T) = factors(x)
+  def factorize(x: T) = {
+    val (c, p) = contentAndPrimitivePart(x)
+    factors(p) * ring.factorize(c).map((a, b) => (this(a), b))
+  }
   def squarefree(x: T) = x / generators.foldLeft(x)((l, r) => gcd(l, x.derivative(r)))
   def content(x: T) = {
     val c = x.iterator.foldLeft(ring.zero) { (l, r) =>

@@ -3,7 +3,6 @@ package scas.residue
 import scala.compiletime.deferred
 import scala.reflect.ClassTag
 import scas.math.Numeric
-import scas.factors.Factors
 import scas.polynomial.TreePolynomial.Element
 import scas.polynomial.ufd.PolynomialWithModInverse
 import scas.polynomial.tree.PolynomialOverFieldWithGB
@@ -24,20 +23,13 @@ object AlgebraicNumber {
 
   trait Impl[T, C, M] extends ResidueOverUFD.Impl[T, C, M] with Field[T] {
     given ring: PolynomialWithModInverse[T, C, M] = deferred
-    def factors = ring.factors
     def variables = ring.pp.variables
     def generator(a: Variable, c: T => T): T = {
       assert (variables.contains(a))
       generator(variables.indexOf(a))
     }
-    extension (x: T) def nthrt(n: Int, dummy: Boolean) = {
-      val (a, b) = ring.nthrt(x)(n, dummy)
-      (a * expand(b.map((a, b) => (generator(this.nthrt(a, n), s => a - s \ n), b))), factors.one)
-    }
-    def expand(x: Factors.Element[T, Int]) = x.foldLeft(ring.one) { (l, r) =>
-      val (a, b) = r
-      l * a \ b
-    }
+    def factorize(x: T) = ring.factorize(x)
+    extension (x: T) override def nthrt(n: Int, m: Int) = if m % n == 0 then x \ (m / n) else generator(this.nthrt(x, n), s => x - s \ n) \ m
     def nthrt(x: T, n: Int) = if n == 2 then Variable.sqrt(x) else Variable.pow(x, inverse(n))
     def solve(equ: T, x: T, n: Int) = {
       val s = ring.coefficients(equ)(x)
