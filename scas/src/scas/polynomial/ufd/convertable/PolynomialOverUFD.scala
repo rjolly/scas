@@ -1,7 +1,7 @@
 package scas.polynomial.ufd.convertable
 
 import scala.compiletime.deferred
-import scas.power.convertable.PowerProduct
+import scas.power.{ConvertablePowerProduct as PowerProduct}
 import scas.polynomial.ConvertablePolynomial
 import scas.structure.commutative.UniqueFactorizationDomain
 

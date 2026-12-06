@@ -6,6 +6,8 @@ import scas.variable.Variable
 import scas.util.{Conversion, unary_~}
 
 class Lexicographic[N : {Numeric, ClassTag}](degree: N)(val variables: Variable*) extends PowerProduct[N] {
+  def newInstance(variables: Variable*) = new Lexicographic(degree)(variables*)
+
   def compare(x: Array[N], y: Array[N]) = {
     var i = x.size
     var j = y.size

@@ -5,7 +5,9 @@ import scas.math.Numeric
 import scas.variable.Variable
 import scas.util.{Conversion, unary_~}
 
-class DegreeReverseLexicographic[N : {Numeric, ClassTag}](degree: N)(val variables: Variable*) extends DegreeReverseLexicographic.Impl[N]
+class DegreeReverseLexicographic[N : {Numeric, ClassTag}](degree: N)(val variables: Variable*) extends DegreeReverseLexicographic.Impl[N] {
+  def newInstance(variables: Variable*) = new DegreeReverseLexicographic(degree)(variables*)
+}
 
 object DegreeReverseLexicographic {
   def apply[N : {Numeric, ClassTag}, S : Conversion[Variable]](degree: N)(variables: S*) = new DegreeReverseLexicographic(degree)(variables.map(~_)*)

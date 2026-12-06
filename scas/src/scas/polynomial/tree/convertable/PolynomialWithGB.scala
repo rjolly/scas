@@ -2,7 +2,7 @@ package scas.polynomial.tree.convertable
 
 import scala.reflect.ClassTag
 import scas.math.Numeric
-import scas.power.convertable.PowerProduct
+import scas.power.{ConvertablePowerProduct as PowerProduct}
 import scas.structure.commutative.UniqueFactorizationDomain
 import scas.polynomial.tree.PolynomialWithGB.Element
 import PolynomialWithGB.Impl

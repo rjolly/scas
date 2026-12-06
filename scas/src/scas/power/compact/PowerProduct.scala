@@ -2,7 +2,7 @@ package scas.power.compact
 
 import scas.variable.Variable
 
-trait PowerProduct extends scas.power.convertable.ArrayPowerProduct[Int] {
+trait PowerProduct extends scas.power.ArrayPowerProduct[Int] {
   def shift: Int
   def newInstance(variables: Variable*) = newInstance(shift, variables*)
   def newInstance(shift: Int, variables: Variable*): PowerProduct

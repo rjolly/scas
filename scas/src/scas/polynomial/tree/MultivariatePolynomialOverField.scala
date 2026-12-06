@@ -4,7 +4,7 @@ import scala.reflect.ClassTag
 import scas.math.Numeric
 import scas.structure.commutative.{UniqueFactorizationDomain, Field}
 import scas.variable.Variable
-import scas.power.convertable.{PowerProduct, Lexicographic}
+import scas.power.{ConvertablePowerProduct as PowerProduct, Lexicographic}
 import scas.polynomial.TreePolynomial
 import MultivariatePolynomial.Element
 import MultivariatePolynomialOverField.Impl
