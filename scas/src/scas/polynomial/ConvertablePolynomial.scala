@@ -1,7 +1,7 @@
 package scas.polynomial
 
 import scala.compiletime.deferred
-import scas.power.convertable.PowerProduct
+import scas.power.{ConvertablePowerProduct as PowerProduct}
 
 trait ConvertablePolynomial[T, C, N] extends Polynomial[T, C, Array[N]] {
   given pp: PowerProduct[N] = deferred

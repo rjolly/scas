@@ -7,6 +7,8 @@ import scas.variable.Variable
 import scas.util.{Conversion, unary_~}
 
 class DegreeReverseLexicographic[N : {Numeric, ClassTag}](degree: N)(val variables: Variable*) extends ArrayPowerProduct[N] {
+  def newInstance(variables: Variable*) = new DegreeReverseLexicographic(degree)(variables*)
+
   def compare(x: Array[N], n: Int, y: Array[N], m: Int) = {
     if x.deg(n) < y.deg(m) then return -1
     if x.deg(n) > y.deg(m) then return 1

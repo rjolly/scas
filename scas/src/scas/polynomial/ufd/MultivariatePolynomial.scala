@@ -2,7 +2,7 @@ package scas.polynomial.ufd
 
 import scala.compiletime.deferred
 import scas.polynomial.ConvertablePolynomial
-import scas.power.convertable.PowerProduct
+import scas.power.{ConvertablePowerProduct as PowerProduct}
 import scas.structure.commutative.UniqueFactorizationDomain
 
 trait MultivariatePolynomial[T[C], C, N] extends PolynomialOverUFD[T[C], C, Array[N]] with ConvertablePolynomial[T[C], C, N] {

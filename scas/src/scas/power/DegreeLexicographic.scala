@@ -4,7 +4,9 @@ import scala.reflect.ClassTag
 import scas.math.Numeric
 import scas.variable.Variable
 
-class DegreeLexicographic[N : {Numeric, ClassTag}](degree: N)(val variables: Variable*) extends DegreeLexicographic.Impl[N]
+class DegreeLexicographic[N : {Numeric, ClassTag}](degree: N)(val variables: Variable*) extends DegreeLexicographic.Impl[N] {
+  def newInstance(variables: Variable*) = new DegreeLexicographic(degree)(variables*)
+}
 
 object DegreeLexicographic {
   trait Impl[N : Numeric] extends ArrayPowerProduct[N] {

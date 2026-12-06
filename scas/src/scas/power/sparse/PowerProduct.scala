@@ -3,11 +3,12 @@ package scas.power.sparse
 import scala.annotation.tailrec
 import scala.collection.mutable.ArrayBuffer
 import scala.util.boundary, boundary.break
+import scas.power.ConvertablePowerProduct
 import scala.reflect.ClassTag
 import scas.math.Numeric
 import scas.base.BigInteger, BigInteger.given
 
-trait PowerProduct[N : {Numeric as numeric, ClassTag}] extends scas.power.PowerProduct[Array[N]] {
+trait PowerProduct[N : {Numeric as numeric, ClassTag}] extends ConvertablePowerProduct[N] {
   val one = empty
   def length = 0
   def empty = new Array[N](length)
@@ -99,6 +100,15 @@ trait PowerProduct[N : {Numeric as numeric, ClassTag}] extends scas.power.PowerP
     }
     buffer
   }
+  def convert(x: Array[N], from: ConvertablePowerProduct[N], buffer: ArrayBuffer[(N, N)]) = {
+    val index = from.variables.map(a => variables.indexOf(a))
+    for i <- 0 until x.size do {
+      val c = index(numeric.toInt(x(i)))
+      assert (c > -1)
+      buffer += ((numeric.fromInt(c), x.get(i)))
+    }
+    buffer.sortBy((s, _) => s)
+  }
   extension (x: Array[N]) {
     def multiply(y: Array[N]) = this.multiply(x, y, emptybuffer).array
     def divide(y: Array[N]) = this.divide(x, y, emptybuffer).array
@@ -111,6 +121,7 @@ trait PowerProduct[N : {Numeric as numeric, ClassTag}] extends scas.power.PowerP
       true
     }
     def projection(n: Int, m: Int) = this.projection(x, n, m, emptybuffer).array
+    def convert(from: ConvertablePowerProduct[N]) = this.convert(x, from, emptybuffer).array
     def dependencyOnVariables = x.map(n => numeric.toInt(n))
     def toCode(level: Level, times: String) = {
       var s = "1"

@@ -4,7 +4,9 @@ import scala.reflect.ClassTag
 import scas.math.Numeric
 import scas.variable.Variable
 
-class KthElimination[N : {Numeric, ClassTag}](degree: N)(k: Int)(val variables: Variable*) extends KthElimination.Impl[N](k)
+class KthElimination[N : {Numeric, ClassTag}](degree: N)(k: Int)(val variables: Variable*) extends KthElimination.Impl[N](k) {
+  def newInstance(variables: Variable*) = new KthElimination(degree)(k)(variables*)
+}
 
 object KthElimination {
   trait Impl[N : Numeric](k: Int) extends ArrayPowerProduct[N] {
