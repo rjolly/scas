@@ -29,7 +29,10 @@ object AlgebraicNumber {
       generator(variables.indexOf(a))
     }
     def factorize(x: T) = ring.factorize(x)
-    extension (x: T) override def nthrt(n: Int, m: Int) = if m % n == 0 then x \ (m / n) else generator(this.nthrt(x, n), s => x - s \ n) \ m
+    extension (x: T) {
+      override def nthrt(n: Int, m: Int) = if m % n == 0 then x \ (m / n) else x.nthrt(n, false) \ m
+      def nthrt(n: Int, dummy: Boolean): T = generator(this.nthrt(x, n), s => x - s \ n)
+    }
     def nthrt(x: T, n: Int) = if n == 2 then Variable.sqrt(x) else Variable.pow(x, inverse(n))
     def solve(equ: T, x: T, n: Int) = {
       val s = ring.coefficients(equ)(x)
