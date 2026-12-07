@@ -16,7 +16,7 @@ class DegreeReverseLexicographic[N : {Numeric, ClassTag}](degree: N)(val variabl
     val l = m * length
     var i = k
     var j = l
-    while i < nbvars do {
+    while i < k + nbvars do {
       if x(i) > y(j) then return -1
       if x(i) < y(j) then return 1
       i += 1
@@ -35,7 +35,7 @@ object DegreeReverseLexicographic {
       val l = m * length
       var i = k
       var j = l
-      while i < nbvars do {
+      while i < k + nbvars do {
         if x(i) > y(j) then return -1
         if x(i) < y(j) then return 1
         i += 1
