@@ -1,17 +1,12 @@
 package scas.polynomial.ufd
 
 import scala.annotation.tailrec
-import scala.compiletime.deferred
 import scas.factors.Squarefree
-import scas.polynomial.Polynomial
 import scas.structure.commutative.UniqueFactorizationDomain
 import scas.base.BigInteger.given
-import scas.base.Boolean.given
 
-trait PolynomialOverUFD[T, C, M] extends Polynomial[T, C, M] with UniqueFactorizationDomain[T] {
-  given ring: UniqueFactorizationDomain[C] = deferred
+trait PolynomialOverUFD[T, C, M] extends scas.polynomial.PolynomialOverUFD[T, C, M] with UniqueFactorizationDomain[T] {
   given factors: Squarefree.Impl[T, C, M] = new Squarefree(using this)
-  override def normalize(x: T) = primitivePart(x)
   extension (x: T) {
     def divideAndRemainder(y: T) = {
       if y.isZero then throw new ArithmeticException("Polynomial divide by zero")
@@ -35,23 +30,7 @@ trait PolynomialOverUFD[T, C, M] extends Polynomial[T, C, M] with UniqueFactoriz
         } else (q, x)
       } else (q, x)
     }
-    override def factorOf(s: M, a: C, strict: Boolean) = {
-      val (t, b) = x.head
-      (t | s) && (strict >> (b | a))
-    }
-    override def reduce(strict: Boolean, tail: Boolean, ys: T*) = super.reduce(x)(strict, tail, ys*)
-    override def reduce(m: M, a: C, y: T, b: C, strict: Boolean) = {
-      if strict then x.subtract(m, a / b, y) else {
-        val c = ring.gcd(a, b)
-        val gcd = if b.signum == -c.signum then -c else c
-        val (a0, b0) = (a / gcd, b / gcd)
-        (x%* b0).subtract(m, a0, y)
-      }
-    }
-    def divideRight(c: C) = x.map((s, a) => (s, a / c))
-    def %/ (c: C) = x.divideRight(c)
-
-    def coefficients(y: T): List[T] = coefficients(y, Nil)
+    def coefficients(y: T): List[T] = coefficients(y, List.empty)
     @tailrec final def coefficients(y: T, a: List[T]): List[T] = if x.isZero then a else {
       val (q, r) = x.divideAndRemainder(y)
       q.coefficients(y, a ++ List(r))
@@ -70,20 +49,6 @@ trait PolynomialOverUFD[T, C, M] extends Polynomial[T, C, M] with UniqueFactoriz
     factors(p) * ring.factorize(c).map((a, b) => (this(a), b))
   }
   def squarefree(x: T) = x / generators.foldLeft(x)((l, r) => gcd(l, x.derivative(r)))
-  def content(x: T) = {
-    val c = x.iterator.foldLeft(ring.zero) { (l, r) =>
-      val (_, a) = r
-      ring.gcd(l, a)
-    }
-    if x.signum < 0 then -c else c
-  }
-  def contentAndPrimitivePart(x: T) = {
-    if x.isZero then (ring.zero, zero) else {
-      val c = content(x)
-      (c, x%/ c)
-    }
-  }
-  def primitivePart(x: T) = { val (c, p) = contentAndPrimitivePart(x) ; p }
 
   extension (ring: UniqueFactorizationDomain[C]) def apply(s: T*) = {
     same(s*)
