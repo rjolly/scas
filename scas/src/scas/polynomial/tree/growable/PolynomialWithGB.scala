@@ -5,9 +5,9 @@ import scas.math.Numeric
 import scas.power.growable.PowerProduct
 import scas.structure.commutative.UniqueFactorizationDomain
 import scas.polynomial.tree.PolynomialWithGB.Element
-import scas.polynomial.tree.convertable.PolynomialWithGB.Impl
+import scas.polynomial.tree.convertable.PolynomialWithGB.Conv
 
-class PolynomialWithGB[C, N : {Numeric, ClassTag}](using UniqueFactorizationDomain[C], PowerProduct[N]) extends Impl[C, N] with scas.polynomial.ufd.growable.PolynomialWithGB[Element[C], C, N] with UniqueFactorizationDomain.Conv[Element[C][Array[N]]] {
+class PolynomialWithGB[C, N : {Numeric, ClassTag}](using UniqueFactorizationDomain[C], PowerProduct[N]) extends Conv[C, N] with scas.polynomial.ufd.growable.PolynomialWithGB[Element[C], C, N] {
   def this(ring: UniqueFactorizationDomain[C], pp: PowerProduct[N]) = this(using summon, summon, ring, pp)
   given instance: PolynomialWithGB[C, N] = this
 }
