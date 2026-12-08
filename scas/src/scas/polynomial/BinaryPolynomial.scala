@@ -35,9 +35,17 @@ trait BinaryPolynomial[T, C] extends Polynomial[T, C, Array[Int]] {
       if x.isDefining then x
       else super.reduce(x)(ys.filterNot(_.isDefining)*)
     }
-    override def reduce(strict: Boolean, tail: Boolean, ys: T*) = {
+    override def tailReduce(ys: T*) = {
       if x.isDefining then x
-      else super.reduce(x)(strict, tail, ys.filterNot(_.isDefining)*)
+      else super.tailReduce(x)(ys.filterNot(_.isDefining)*)
+    }
+    override def reduceCompletely(tail: Boolean, ys: T*) = {
+      if x.isDefining then x
+      else super.reduceCompletely(x)(tail, ys.filterNot(_.isDefining)*)
+    }
+    override def remainder(ys: T*) = {
+      if x.isDefining then x
+      else super.remainder(x)(ys.filterNot(_.isDefining)*)
     }
   }
 }

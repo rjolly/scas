@@ -7,17 +7,19 @@ trait Polynomial[T, C, M] extends scas.polynomial.Polynomial[T, C, M] {
   def unmodifiable(x: T): T
   def modifiable(x: T): T
   extension (x: T) {
-    override def subtract(y: T) = unmodifiable(super.subtract(modifiable(x))(y))
+    final override def subtract(y: T) = unmodifiable(super.subtract(modifiable(x))(y))
 
-    override def multiplyAndAdd(y: T, z: T) = unmodifiable(super.multiplyAndAdd(modifiable(x))(y, z))
+    final override def multiplyAndAdd(y: T, z: T) = unmodifiable(super.multiplyAndAdd(modifiable(x))(y, z))
 
-    override def reduce(ys: T*) = unmodifiable(super.reduce(modifiable(x))(ys*))
+    final override def reduce(ys: T*) = unmodifiable(super.reduce(modifiable(x))(ys*))
 
-    override def reduce(strict: Boolean, tail: Boolean, ys: T*) = unmodifiable(super.reduce(modifiable(x))(strict, tail, ys*))
+    final override def tailReduce(ys: T*) = unmodifiable(super.tailReduce(modifiable(x))(ys*))
 
-    override def reduce(m: M, a: C, y: T, b: C) = unmodifiable(super.reduce(modifiable(x))(m, a, y, b))
+    final override def reduceCompletely(tail: Boolean, ys: T*) = unmodifiable(super.reduceCompletely(modifiable(x))(tail, ys*))
 
-    override def subtract(m: M, c: C, y: T) = super.subtract(x)(m, c, y)
+    final override def remainder(ys: T*) = unmodifiable(super.remainder(modifiable(x))(ys*))
+
+    final override def subtract(m: M, a: C, y: T, b: C) = unmodifiable(super.subtract(modifiable(x))(m, a, y, b))
   }
   override def sugar = new WithSugar(using this)
   override def signature(dimension: Int) = new WithSignature(dimension)(using this)

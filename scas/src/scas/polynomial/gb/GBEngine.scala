@@ -21,21 +21,18 @@ object GBEngine {
   open class Pair[M](val i: Int, val j: Int, val reduction: Boolean, val principal: Int, val coprime: Boolean, val scm: M)
 
   trait Impl[T, C, M : PowerProduct as pp, P <: Pair[M]](using factory: Polynomial[T, C, M]) {
-    import factory.{normalize, s_polynomial}
+    import factory.s_polynomial
     def tail: Boolean
     val logger = Logger.getLogger(getClass().getName());
 
     def process(pa: P): Unit = {
       if !b_criterion(pa) then {
         logger.config(pa.show)
-        val p = normalize(s_polynomial(pa.i.poly, pa.j.poly).reduce(polys.map(_._1).toSeq*))
+        val p = s_polynomial(pa.i.poly, pa.j.poly).reduceCompletely(tail, polys.map(_._1).toSeq*)
         if !p.isZero then update(p)
         npairs += 1
       }
       remove(pa)
-    }
-    extension (x: T) {
-      def reduce(ys: T*) = if tail then x.reduce(false, false, ys*) else x.reduce(ys*)
     }
     def b_criterion(pa: P): Boolean = {
       var k = 0

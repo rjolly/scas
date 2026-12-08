@@ -55,7 +55,7 @@ trait Polynomial[T : ClassTag, C, M] extends Ring[T] with AlgebraOverRing[T, C] 
     val (n, b) = y.head
     val gcd = pp.gcd(m, n)
     val (m0, n0) = (m / gcd, n / gcd)
-    (x%* n0).reduce(m0, a, y, b)
+    (x%* n0).subtract(m0, a, y, b)
   }
 
   extension (x: T) def toCode(level: Level) = toCode(level, "+", "*")
@@ -165,6 +165,10 @@ trait Polynomial[T : ClassTag, C, M] extends Ring[T] with AlgebraOverRing[T, C] 
     }
 
     def reduce(ys: T*): T = x.reduce(false, ys*)
+    def tailReduce(ys: T*): T = normalize(x.tailReduce(false, ys*))
+    def reduceCompletely(tail: Boolean, ys: T*): T = normalize(x.reduce(false, tail, ys*))
+    final def reduce(strict: Boolean, tail: Boolean, ys: T*): T = if tail then x.reduce(strict, ys*).tailReduce(strict, ys*) else x.reduce(strict, ys*)
+    def remainder(ys: T*) = x.reduce(true, true, ys*)
 
     @tailrec final def reduce(strict: Boolean, ys: T*): T = {
       val xs = x.iterator
@@ -173,7 +177,7 @@ trait Polynomial[T : ClassTag, C, M] extends Ring[T] with AlgebraOverRing[T, C] 
         ys.find(_.factorOf(s, a, strict)) match {
           case Some(y) => {
             val (t, b) = y.head
-            x.reduce(s / t, a, y, b, strict).reduce(strict, ys*)
+            x.subtract(s / t, a, y, b, strict).reduce(strict, ys*)
           }
           case None => x
         }
@@ -185,18 +189,15 @@ trait Polynomial[T : ClassTag, C, M] extends Ring[T] with AlgebraOverRing[T, C] 
       (t | s)
     }
 
-    def remainder(ys: T*) = x.reduce(true, false, ys*)
-    def reduce(strict: Boolean, tail: Boolean, ys: T*): T = {
-      if tail then {
-        val xs = x.iterator
+    final def tailReduce(strict: Boolean, ys: T*): T = {
+      val xs = x.iterator
+      if xs.hasNext then {
+        val (s, _) = xs.next()
         if xs.hasNext then {
           val (s, _) = xs.next()
-          if xs.hasNext then {
-            val (s, _) = xs.next()
-            x.reduce(strict, s, ys*)
-          } else x
+          x.reduce(strict, s, ys*)
         } else x
-      } else x.reduce(strict, ys*).reduce(strict, true, ys*)
+      } else x
     }
 
     @tailrec final def reduce(strict: Boolean, m: M, ys: T*): T = {
@@ -206,7 +207,7 @@ trait Polynomial[T : ClassTag, C, M] extends Ring[T] with AlgebraOverRing[T, C] 
         ys.find(_.factorOf(s, a, strict)) match {
           case Some(y) => {
             val (t, b) = y.head
-            x.reduce(s / t, a, y, b, strict).reduce(strict, s, ys*)
+            x.subtract(s / t, a, y, b, strict).reduce(strict, s, ys*)
           }
           case None => {
             if xs.hasNext then {
@@ -218,9 +219,9 @@ trait Polynomial[T : ClassTag, C, M] extends Ring[T] with AlgebraOverRing[T, C] 
       } else x
     }
 
-    def reduce(m: M, a: C, y: T, b: C, strict: Boolean) = (x%* b).subtract(m, a, y)
+    def subtract(m: M, a: C, y: T, b: C, strict: Boolean): T = (x%* b).subtract(m, a, y)
 
-    def reduce(m: M, a: C, y: T, b: C): T = reduce(m, a, y, b, false)
+    def subtract(m: M, a: C, y: T, b: C): T = subtract(m, a, y, b, false)
 
     def subtract(m: M, c: C, y: T) = x + y.multiply(m, -c)
 
@@ -241,7 +242,7 @@ trait Polynomial[T : ClassTag, C, M] extends Ring[T] with AlgebraOverRing[T, C] 
     def siggb(fussy: Boolean, tail: Boolean) = signature(xs.size).gb(xs)(fussy, tail)
     def reduce(dummy: Boolean): List[T] = xs.reduce(xs*)
     def reduce(ys: T*): List[T] = xs.map { x =>
-      normalize(x.reduce(false, true, ys*))
+      x.tailReduce(ys*)
     }
   }
   def gb(xs: T*) = xs.toList.gb

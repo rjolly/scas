@@ -11,7 +11,7 @@ trait PolynomialWithSubresGCD[T[C], C, N] extends MultivariatePolynomial[T, C, N
     gcd(y, x.reduce(y)%/ beta, x.headCoefficient * phi\d, if d >< 0 then phi else if d >< 1 then y.headCoefficient else y.headCoefficient\d / phi\(d - 1))
   }
   extension (x: T[C]) {
-    override def reduce(m: Array[N], a: C, y: T[C], b: C, remainder: Boolean) = (x%* b).subtract(m, a, y)
-    override def reduce(ys: T[C]*) = super.reduce(x)(ys*)
+    override def subtract(m: Array[N], c: C, y: T[C]) = super.subtract(x)(m, c, y)
+    override def subtract(m: Array[N], a: C, y: T[C], b: C, remainder: Boolean) = (x%* b).subtract(m, a, y)
   }
 }

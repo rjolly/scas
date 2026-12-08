@@ -12,10 +12,6 @@ trait PolynomialWithSugar[T, C, M] extends Polynomial[Element[T], C, M] {
   override given ring: Ring[C] = factory.ring
   def apply(s: (M, C)*) = this(factory(s*))
   def apply(p: T) = (p, p.degree)
-  override def normalize(x: Element[T]) = {
-    val (p, e) = x
-    (factory.normalize(p), e)
-  }
   extension (x: Element[T]) {
     def underlying = {
       val (p, _) = x

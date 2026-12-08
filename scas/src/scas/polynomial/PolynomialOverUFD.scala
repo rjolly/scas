@@ -12,8 +12,8 @@ trait PolynomialOverUFD[T, C, M] extends Polynomial[T, C, M] {
       val (t, b) = x.head
       (t | s) && (strict >> (b | a))
     }
-    override def reduce(strict: Boolean, tail: Boolean, ys: T*) = super.reduce(x)(strict, tail, ys*)
-    override def reduce(m: M, a: C, y: T, b: C, strict: Boolean) = {
+    override def subtract(m: M, c: C, y: T) = super.subtract(x)(m, c, y)
+    override def subtract(m: M, a: C, y: T, b: C, strict: Boolean) = {
       if strict then x.subtract(m, a / b, y) else {
         val c = ring.gcd(a, b)
         val gcd = if b.signum == -c.signum then -c else c
