@@ -16,7 +16,7 @@ trait PolynomialOverUFD[T, C, M] extends Polynomial[T, C, M] {
     override def subtract(m: M, a: C, y: T, b: C, strict: Boolean) = {
       if strict then x.subtract(m, a / b, y) else {
         val c = ring.gcd(a, b)
-        val gcd = if b.signum == -c.signum then -c else c
+        val gcd = if b.signum < 0 then -c else c
         val (a0, b0) = (a / gcd, b / gcd)
         (x%* b0).subtract(m, a0, y)
       }

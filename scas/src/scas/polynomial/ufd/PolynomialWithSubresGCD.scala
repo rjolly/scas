@@ -12,6 +12,6 @@ trait PolynomialWithSubresGCD[T[C], C, N] extends MultivariatePolynomial[T, C, N
   }
   extension (x: T[C]) {
     override def subtract(m: Array[N], c: C, y: T[C]) = super.subtract(x)(m, c, y)
-    override def subtract(m: Array[N], a: C, y: T[C], b: C, remainder: Boolean) = (x%* b).subtract(m, a, y)
+    override def subtract(m: Array[N], a: C, y: T[C], b: C, strict: Boolean) = (x%* b).subtract(m, a, y)
   }
 }

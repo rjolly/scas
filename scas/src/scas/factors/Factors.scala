@@ -3,9 +3,8 @@ package scas.factors
 import scala.compiletime.deferred
 import scas.structure.{Monoid, Ring}
 import scas.util.{Conversion, unary_~}
+import scas.base.BigInteger.given
 import scas.math.Integral
-import scas.base.BigInteger
-import BigInteger.given
 import Factors.Element
 
 trait Factors[T, N : Integral as numeric] extends Monoid[Element[T, N]] {
@@ -23,10 +22,6 @@ trait Factors[T, N : Integral as numeric] extends Monoid[Element[T, N]] {
     def expand = x.foldLeft(ring.one) { (l, r) =>
       val (a, b) = r
       l * a \ b.toLong
-    }
-    def nthrt(n: Int, dummy: Boolean) = {
-      val (a, b) = x.partition((_, b) => b % numeric.fromInt(n) == 0)
-      (a.map((a, b) => (a, b / numeric.fromInt(n))), b)
     }
     def multiply(y: Element[T, N]) = if x.isZero || y.isZero then zero else y.foldLeft(x)((l, r) => {
       val (a, b) = r
