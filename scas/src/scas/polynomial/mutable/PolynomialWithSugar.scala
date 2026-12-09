@@ -20,9 +20,9 @@ trait PolynomialWithSugar[T, C, M] extends scas.polynomial.PolynomialWithSugar[T
       val (q, f) = y
       (p.subtract(m, c, q), max(e, f + m.degree))
     }
-    override def multiplyRight(c: C) = {
+    override def map(f: C => C) = {
       val (p, e) = x
-      (p%* c, e)
+      (p.map(a => f(a)), e)
     }
   }
 }

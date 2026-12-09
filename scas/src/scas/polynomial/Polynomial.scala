@@ -227,9 +227,11 @@ trait Polynomial[T : ClassTag, C, M] extends Ring[T] with AlgebraOverRing[T, C] 
 
     def multiply(m: M, c: C) = x.map((s, a) => (s * m, a * c))
 
-    def multiplyRight(c: C) = x.map((s, a) => (s, a * c))
+    def multiplyRight(c: C) = x.map(a => a * c)
 
     def map(f: (M, C) => (M, C)): T
+
+    def map(f: C => C): T = x.map((s, a) => (s, f(a)))
 
     def sort = this(x.toSeq.sortBy((s, _) => s)(using pp.reverse)*)
   }
