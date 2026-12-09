@@ -1,13 +1,12 @@
 package scas.polynomial
 
-import scala.annotation.{tailrec, targetName}
+import scala.annotation.targetName
 import scala.compiletime.deferred
 import scala.reflect.ClassTag
 import scas.structure.{Ring, AlgebraOverRing}
 import scas.module.ArrayModule
 import scas.power.PowerProduct
 import scas.polynomial.gb.{GBEngine, GMEngine}
-import Polynomial.{WithSugar, WithSignature}
 import scas.util.{Conversion, unary_~}
 import scas.variable.Variable
 import scas.base.BigInteger
@@ -23,8 +22,8 @@ trait Polynomial[T : ClassTag, C, M] extends Ring[T] with AlgebraOverRing[T, C] 
   def generator(n: Int) = this(pp.generator(n))
   def generators = pp.generators.map(apply)
   extension (x: T) def signum = if x.isZero then 0 else x.lastCoefficient.signum
+  extension (x: T) def subtract(y: T): T
   def characteristic = ring.characteristic
-  extension (x: T) def subtract(y: T) = x.subtract(pp.one, ring.one, y)
   def equiv(x: T, y: T) = {
     val xs = x.iterator
     val ys = y.iterator
@@ -41,15 +40,10 @@ trait Polynomial[T : ClassTag, C, M] extends Ring[T] with AlgebraOverRing[T, C] 
   extension (x: T) def isUnit = if x.degree > 0 || x.isZero then false else x.headCoefficient.isUnit
   extension (x: T) {
     def multiply(y: T) = zero.multiplyAndAdd(y, x)
-    def multiplyAndAdd(y: T, z: T) = {
-      var r = x
-      for (a, b) <- y.iterator do r = r.subtract(a, -b, z)
-      r
-    }
+    def multiplyAndAdd(y: T, z: T): T
     @targetName("ppMultiplyRight") def %* (m: M) = x.map((s, a) => (s * m, a))
     override def %* [U: Conversion[C]](y: U) = x.multiplyRight(~y)
   }
-  def normalize(x: T) = abs(x)
   def s_polynomial(x: T, y: T) = {
     val (m, a) = x.head
     val (n, b) = y.head
@@ -164,74 +158,23 @@ trait Polynomial[T : ClassTag, C, M] extends Ring[T] with AlgebraOverRing[T, C] 
       BigInteger.max(l, a.degree)
     }
 
-    def reduce(ys: T*): T = x.reduce(false, ys*)
-    def tailReduce(ys: T*): T = normalize(x.tailReduce(false, ys*))
-    def reduceCompletely(tail: Boolean, ys: T*): T = normalize(x.reduce(false, tail, ys*))
-    final def reduce(strict: Boolean, tail: Boolean, ys: T*): T = if tail then x.reduce(strict, ys*).tailReduce(strict, ys*) else x.reduce(strict, ys*)
-    def remainder(ys: T*) = x.reduce(true, true, ys*)
-
-    @tailrec final def reduce(strict: Boolean, ys: T*): T = {
-      val xs = x.iterator
-      if xs.hasNext then {
-        val (s, a) = xs.next()
-        ys.find(_.factorOf(s, a, strict)) match {
-          case Some(y) => {
-            val (t, b) = y.head
-            x.subtract(s / t, a, y, b, strict).reduce(strict, ys*)
-          }
-          case None => x
-        }
-      } else x
-    }
+    def reduce(ys: T*): T
+    def tailReduce(ys: T*): T
+    def reduceCompletely(tail: Boolean, ys: T*): T
+    def remainder(ys: T*): T
 
     def factorOf(s: M, a: C, strict: Boolean) = {
       val (t, _) = x.head
       (t | s)
     }
 
-    final def tailReduce(strict: Boolean, ys: T*): T = {
-      val xs = x.iterator
-      if xs.hasNext then {
-        val (s, _) = xs.next()
-        if xs.hasNext then {
-          val (s, _) = xs.next()
-          x.reduce(strict, s, ys*)
-        } else x
-      } else x
-    }
-
-    @tailrec final def reduce(strict: Boolean, m: M, ys: T*): T = {
-      val xs = x.iterator(m)
-      if xs.hasNext then {
-        val (s, a) = xs.next()
-        ys.find(_.factorOf(s, a, strict)) match {
-          case Some(y) => {
-            val (t, b) = y.head
-            x.subtract(s / t, a, y, b, strict).reduce(strict, s, ys*)
-          }
-          case None => {
-            if xs.hasNext then {
-              val (s, _) = xs.next()
-              x.reduce(strict, s, ys*)
-            } else x
-          }
-        }
-      } else x
-    }
-
-    def subtract(m: M, a: C, y: T, b: C, strict: Boolean): T = (x%* b).subtract(m, a, y)
-
-    def subtract(m: M, a: C, y: T, b: C): T = subtract(m, a, y, b, false)
-
-    def subtract(m: M, c: C, y: T) = x + y.multiply(m, -c)
+    def subtract(m: M, a: C, y: T, b: C): T
 
     def multiply(m: M, c: C) = x.map((s, a) => (s * m, a * c))
 
-    def multiplyRight(c: C) = x.map(a => a * c)
+    def multiplyRight(c: C): T
 
     def map(f: (M, C) => (M, C)): T
-
-    def map(f: C => C): T = x.map((s, a) => (s, f(a)))
 
     def sort = this(x.toSeq.sortBy((s, _) => s)(using pp.reverse)*)
   }
@@ -248,8 +191,8 @@ trait Polynomial[T : ClassTag, C, M] extends Ring[T] with AlgebraOverRing[T, C] 
     }
   }
   def gb(xs: T*) = xs.toList.gb
-  def sugar: PolynomialWithSugar[T, C, M] = new WithSugar(using this)
-  def signature(dimension: Int): PolynomialWithSignature[T, C, M] = new WithSignature(dimension)(using this)
+  def sugar: PolynomialWithSugar[T, C, M]
+  def signature(dimension: Int): PolynomialWithSignature[T, C, M]
 
   extension (c: C) def multiplyLeft(x: T) = x%* c
 
@@ -259,13 +202,4 @@ trait Polynomial[T : ClassTag, C, M] extends Ring[T] with AlgebraOverRing[T, C] 
   }
 
   given coef2poly: [D: Conversion[C]] => (D => T) = x => this(~x)
-}
-
-object Polynomial {
-  class WithSugar[T, C, M](using Polynomial[T, C, M]) extends PolynomialWithSugar[T, C, M] {
-    override given pp: PowerProduct[M] = factory.pp
-  }
-  class WithSignature[T, C, M](val dimension: Int)(using Polynomial[T, C, M]) extends PolynomialWithSignature[T, C, M] {
-    override given pp: PowerProduct[M] = factory.pp
-  }
 }

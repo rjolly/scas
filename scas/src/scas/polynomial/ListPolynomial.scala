@@ -3,7 +3,7 @@ package scas.polynomial
 import scala.collection.mutable.ListBuffer
 import ListPolynomial.Element
 
-trait ListPolynomial[C, M] extends Polynomial[Element[C, M], C, M] {
+trait ListPolynomial[C, M] extends ImmutablePolynomial[Element[C, M], C, M] {
   def apply(s: (M, C)*) = List(s*)
 
   extension (x: Element[C, M]) {

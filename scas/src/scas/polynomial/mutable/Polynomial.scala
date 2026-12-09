@@ -3,7 +3,7 @@ package scas.polynomial.mutable
 import scas.power.PowerProduct
 import Polynomial.{WithSugar, WithSignature}
 
-trait Polynomial[T, C, M] extends scas.polynomial.Polynomial[T, C, M] {
+trait Polynomial[T, C, M] extends scas.polynomial.ImmutablePolynomial[T, C, M] {
   def unmodifiable(x: T): T
   def modifiable(x: T): T
   extension (x: T) {

@@ -1,10 +1,10 @@
 package scas.polynomial.direct
 
-import scas.polynomial.Polynomial
+import scas.polynomial.ImmutablePolynomial
 import scas.util.direct.Stream
 import StreamPolynomial.Element
 
-trait StreamPolynomial[C, M] extends Polynomial[Element[C, M], C, M] {
+trait StreamPolynomial[C, M] extends ImmutablePolynomial[Element[C, M], C, M] {
   def apply(s: (M, C)*) = Stream(s*)
 
   extension (x: Element[C, M]) {

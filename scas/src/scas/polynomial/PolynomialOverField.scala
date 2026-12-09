@@ -3,7 +3,7 @@ package scas.polynomial
 import scala.compiletime.deferred
 import scas.structure.{Field, Algebra}
 
-trait PolynomialOverField[T, C, M] extends Polynomial[T, C, M] with Algebra[T, C] {
+trait PolynomialOverField[T, C, M] extends ImmutablePolynomial[T, C, M] with Algebra[T, C] {
   given ring: Field[C] = deferred
   override def normalize(x: T) = monic(x)
   def monic(x: T) = if x.isZero then zero else x%/ x.headCoefficient

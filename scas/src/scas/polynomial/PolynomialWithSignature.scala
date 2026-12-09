@@ -7,9 +7,9 @@ import scas.structure.Ring
 import scas.power.{PowerProduct, POT}
 import PolynomialWithSignature.Element
 
-trait PolynomialWithSignature[T, C, M] extends Polynomial[Element[T, M], C, M] {
+trait PolynomialWithSignature[T, C, M] extends ImmutablePolynomial[Element[T, M], C, M] {
   def dimension: Int
-  given factory: Polynomial[T, C, M] = deferred
+  given factory: ImmutablePolynomial[T, C, M] = deferred
   override given ring: Ring[C] = factory.ring
   given module: POT[M] = new POT(pp)("e", dimension)
   import module.{max, pp2pot}

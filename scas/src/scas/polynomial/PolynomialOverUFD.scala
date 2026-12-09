@@ -4,7 +4,7 @@ import scala.compiletime.deferred
 import scas.structure.commutative.UniqueFactorizationDomain
 import scas.base.Boolean.given
 
-trait PolynomialOverUFD[T, C, M] extends Polynomial[T, C, M] {
+trait PolynomialOverUFD[T, C, M] extends ImmutablePolynomial[T, C, M] {
   given ring: UniqueFactorizationDomain[C] = deferred
   override def normalize(x: T) = primitivePart(x)
   extension (x: T) {
