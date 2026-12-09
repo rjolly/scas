@@ -21,7 +21,7 @@ trait PolynomialOverUFD[T, C, M] extends Polynomial[T, C, M] {
         (x%* b0).subtract(m, a0, y)
       }
     }
-    def divideRight(c: C) = x.map((s, a) => (s, a / c))
+    def divideRight(c: C) = x.map(a => a / c)
     def %/ (c: C) = x.divideRight(c)
   }
   def content(x: T) = {

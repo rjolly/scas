@@ -20,13 +20,13 @@ trait TreePolynomial[C, M] extends scas.polynomial.TreePolynomial[C, M] with Pol
       x
     }
 
-    override def multiplyRight(c: C) = {
+    override def map(f: C => C) = {
       val xs = x.entrySet.iterator
       while xs.hasNext do {
         val sa = xs.next
         val s = sa.getKey
         val a = sa.getValue
-        val ac = a * c
+        val ac = f(a)
         if !ac.isZero then sa.setValue(ac)
         else xs.remove
       }
