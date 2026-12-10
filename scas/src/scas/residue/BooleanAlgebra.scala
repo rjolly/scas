@@ -3,7 +3,7 @@ package scas.residue
 import scala.reflect.ClassTag
 import scas.math.Numeric
 import scas.structure.BooleanRing
-import scas.polynomial.Polynomial
+import scas.polynomial.{PolynomialWithGB as Polynomial}
 import scas.power.{PowerProduct, Lexicographic}
 import scas.power.degree.DegreeReverseLexicographic
 import scas.variable.Variable
@@ -24,7 +24,7 @@ object BooleanAlgebra {
   inline def sparseDegreeReverse[N : {Numeric, ClassTag}, S : Conversion[Variable]](degree: N)(s: S*) = new BooleanAlgebra(scas.power.sparse.Lexicographic.degreeReverse.inlined(degree)(s*))
   def binary = scas.residue.binary.BooleanAlgebra
 
-  trait Impl[M] extends Residue[Element[M], Boolean, M] with BooleanRing[Element[M]] {
+  trait Impl[M] extends Residue.Impl[Element[M], Boolean, M] with BooleanRing[Element[M]] {
     init
     def init: Unit = {
       update(generators.map(_.defining)*)

@@ -4,7 +4,7 @@ import scala.compiletime.deferred
 import scas.variable.Variable
 import scas.polynomial.{GrowablePolynomial as Polynomial}
 
-trait Residue[T, C, N] extends scas.residue.Residue[T, C, Array[N]] {
+trait Residue[T, C, N] extends scas.residue.Residue.Impl[T, C, Array[N]] {
   given ring: Polynomial[T, C, N] = deferred
   def extend(variables: Variable*): Unit = {
     ring.extend(variables*)

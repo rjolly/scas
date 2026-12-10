@@ -1,8 +1,5 @@
 package scas.polynomial.mutable
 
-import scas.power.PowerProduct
-import Polynomial.{WithSugar, WithSignature}
-
 trait Polynomial[T, C, M] extends scas.polynomial.Polynomial[T, C, M] {
   def unmodifiable(x: T): T
   def modifiable(x: T): T
@@ -20,16 +17,5 @@ trait Polynomial[T, C, M] extends scas.polynomial.Polynomial[T, C, M] {
     final override def remainder(ys: T*) = unmodifiable(super.remainder(modifiable(x))(ys*))
 
     final override def subtract(m: M, a: C, y: T, b: C) = unmodifiable(super.subtract(modifiable(x))(m, a, y, b))
-  }
-  override def sugar = new WithSugar(using this)
-  override def signature(dimension: Int) = new WithSignature(dimension)(using this)
-}
-
-object Polynomial {
-  class WithSugar[T, C, M](using Polynomial[T, C, M]) extends PolynomialWithSugar[T, C, M] {
-    override given pp: PowerProduct[M] = factory.pp
-  }
-  class WithSignature[T, C, M](val dimension: Int)(using Polynomial[T, C, M]) extends PolynomialWithSignature[T, C, M] {
-    override given pp: PowerProduct[M] = factory.pp
   }
 }

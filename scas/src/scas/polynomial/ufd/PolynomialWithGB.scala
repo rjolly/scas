@@ -6,7 +6,7 @@ import scas.module.Array
 import scas.base.BigInteger
 import BigInteger.given
 
-trait PolynomialWithGB[T[M], C, M](using ClassTag[T[M]]) extends PolynomialOverUFD[T[M], C, M] {
+trait PolynomialWithGB[T[M], C, M](using ClassTag[T[M]]) extends PolynomialOverUFD[T[M], C, M] with scas.polynomial.PolynomialWithGB[T[M], C, M] {
   given module: Module[T, C, M] = new Module(using this)("c", 3)
   def embedding(name: String, dimension: Int) = newInstance(new ModifiedPOT(pp)(name, dimension))
   def newInstance: [M] => (PowerProduct[M]) => PolynomialWithGB[T, C, M]
@@ -23,7 +23,7 @@ trait PolynomialWithGB[T[M], C, M](using ClassTag[T[M]]) extends PolynomialOverU
 }
 
 object PolynomialWithGB {
-  class Residue[T[M], C, M](using PolynomialWithGB[T, C, M], ClassTag[T[M]]) extends scas.residue.Residue[T[M], C, M] {
+  class Residue[T[M], C, M](using PolynomialWithGB[T, C, M], ClassTag[T[M]]) extends scas.residue.Residue.Impl[T[M], C, M] {
     override given ring: PolynomialWithGB[T, C, M] = summon
   }
 }
