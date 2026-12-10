@@ -3,7 +3,7 @@ package scas.residue.binary
 import scala.compiletime.deferred
 import scas.polynomial.binary.Polynomial
 
-trait Residue[T, C] extends scas.residue.Residue[T, C, Array[Int]] {
+trait Residue[T, C] extends scas.residue.Residue.Impl[T, C, Array[Int]] {
   given ring: Polynomial[T, C] = deferred
   extension (xs: List[T]) {
     override def gb(tail: Boolean) = super.gb(xs)(tail).filter(!_.isDefining)

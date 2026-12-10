@@ -7,7 +7,7 @@ import scas.module.Array
 import scas.base.BigInteger
 import BigInteger.given
 
-trait PolynomialOverFieldWithGB[T[M], C, M](using ClassTag[T[M]]) extends PolynomialWithGB[T, C, M] with PolynomialWithModInverse[T[M], C, M] {
+trait PolynomialOverFieldWithGB[T[M], C, M](using ClassTag[T[M]]) extends PolynomialWithGB[T, C, M] with PolynomialWithModInverse[T[M], C, M] with scas.polynomial.PolynomialOverFieldWithGB[T[M], C, M] {
   override def newInstance: [M] => (PowerProduct[M]) => PolynomialOverFieldWithGB[T, C, M]
   extension (x: T[M]) def modInverse(mods: T[M]*) = {
     val s = Seq(Array(x, 1, 0)) ++ mods.map(Array(_, 0, 0))
