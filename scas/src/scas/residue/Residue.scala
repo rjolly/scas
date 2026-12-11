@@ -9,13 +9,13 @@ import scas.power.degree.DegreeReverseLexicographic
 import scas.structure.Ring
 import scas.util.{Conversion, unary_~}
 import scas.polynomial.TreePolynomial.Element
-import scas.polynomial.Polynomial
+import scas.polynomial.PolynomialWithGB
 import scas.module.ArrayModule
 import scas.variable.Variable
 import scas.prettyprint.Show.given
 
 trait Residue[T : ClassTag, C, M] extends scas.structure.Residue[T, T] {
-  given ring: Polynomial[T, C, M] = deferred
+  given ring: PolynomialWithGB[T, C, M] = deferred
   var mods = List.empty[T]
   def generator(n: Int) = ring.generator(n)
   def generators = ring.generators
@@ -50,7 +50,7 @@ trait Residue[T : ClassTag, C, M] extends scas.structure.Residue[T, T] {
   override def toString = s"${ring}(${mods.show(false)})"
   def toMathML = s"<msub>${ring.toMathML}<mfenced>${mods.toMathML(false)}</mfenced></msub>"
 
-  extension (ring: Polynomial[T, C, M]) def apply(s: T*) = {
+  extension (ring: PolynomialWithGB[T, C, M]) def apply(s: T*) = {
     same(s*)
     this
   }
@@ -65,11 +65,11 @@ object Residue {
   inline def inlined[C, N : {Numeric, ClassTag}, S : Conversion[Variable]](degree: N)(ring: Ring[C])(s: S*) = new Conv(ring)(Lexicographic.inlined(degree)(s*))
   inline def degreeReverse[C, N : {Numeric, ClassTag}, S : Conversion[Variable]](degree: N)(ring: Ring[C])(s: S*) = new Conv(ring)(DegreeReverseLexicographic.inlined(degree)(s*))
 
-  class Impl[T : ClassTag, C, M](using Polynomial[T, C, M]) extends Residue[T, C, M] {
-    def this(ring: Polynomial[T, C, M]) = this(using summon, ring)
+  class Impl[T : ClassTag, C, M](using PolynomialWithGB[T, C, M]) extends Residue[T, C, M] {
+    def this(ring: PolynomialWithGB[T, C, M]) = this(using summon, ring)
   }
 
-  class Conv[C, N : {Numeric, ClassTag}](using Polynomial[Element[C, Array[N]], C, Array[N]]) extends Impl[Element[C, Array[N]], C, Array[N]] with Ring.Conv[Element[C, Array[N]]] {
+  class Conv[C, N : {Numeric, ClassTag}](using PolynomialWithGB[Element[C, Array[N]], C, Array[N]]) extends Impl[Element[C, Array[N]], C, Array[N]] with Ring.Conv[Element[C, Array[N]]] {
     def this(ring: Ring[C])(pp: PowerProduct[Array[N]]) = this(using summon, summon, new scas.polynomial.tree.mutable.Polynomial(using ring, pp))
     def this(degree: N)(ring: Ring[C])(variables: Variable*) = this(ring)(new Lexicographic(degree)(variables*))
     given instance: Conv[C, N] = this

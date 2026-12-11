@@ -6,7 +6,7 @@ import scas.module.Array
 import scas.base.BigInteger
 import BigInteger.given
 
-trait PolynomialWithGB[T[M], C, M](using ClassTag[T[M]]) extends PolynomialOverUFD[T[M], C, M] {
+trait PolynomialWithGB[T[M], C, M](using ClassTag[T[M]]) extends PolynomialOverUFD[T[M], C, M] with scas.polynomial.PolynomialWithGB[T[M], C, M] {
   given module: Module[T, C, M] = new Module(using this)("c", 3)
   def embedding(name: String, dimension: Int) = newInstance(new ModifiedPOT(pp)(name, dimension))
   def newInstance: [M] => (PowerProduct[M]) => PolynomialWithGB[T, C, M]
