@@ -2,14 +2,14 @@ package scas.residue.growable
 
 import scala.reflect.ClassTag
 import scas.math.Numeric
-import scas.polynomial.{GrowablePolynomial as Polynomial}
+import scas.polynomial.growable.PolynomialWithGB
 import scas.power.growable.{PowerProduct, Lexicographic}
 import scas.variable.Variable
 import scas.base.{BigInteger, Boolean}
 import BigInteger.given
 import BooleanAlgebra.{Impl, Element}
 
-open class BooleanAlgebra[N : {Numeric, ClassTag}](using Polynomial[Element[N], Boolean, N]) extends Impl[N] {
+open class BooleanAlgebra[N : {Numeric, ClassTag}](using PolynomialWithGB[Element[N], Boolean, N]) extends Impl[N] {
   def this(pp: PowerProduct[N]) = this(using summon, summon, new scas.polynomial.tree.growable.Polynomial(Boolean, pp))
   def this(degree: N)(variables: Variable*) = this(new Lexicographic(degree)(variables*))
 }
