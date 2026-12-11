@@ -4,8 +4,7 @@ import scala.compiletime.deferred
 import scala.reflect.ClassTag
 import scas.math.Numeric
 import scas.polynomial.TreePolynomial.Element
-import scas.polynomial.ufd.growable.PolynomialWithModInverse
-import scas.polynomial.tree.growable.PolynomialOverFieldWithGB
+import scas.polynomial.growable.PolynomialOverFieldWithGB
 import scas.power.growable.{PowerProduct, Lexicographic}
 import scas.structure.commutative.Field
 import scas.util.{Conversion, unary_~}
@@ -20,7 +19,7 @@ object AlgebraicNumber {
   def apply[C, N : {Numeric, ClassTag}, S : Conversion[Variable]](degree: N)(ring: Field[C])(s: S*) = new AlgebraicNumber(degree)(ring)(s.map(~_)*)
 
   trait Impl[T, C, N] extends scas.residue.AlgebraicNumber.Impl[T, C, Array[N]] with Residue[T, C, N] {
-    given ring: PolynomialWithModInverse[T, C, N] = deferred
+    given ring: PolynomialOverFieldWithGB[T, C, N] = deferred
     override def generator(a: Variable, c: T => T) = {
       if variables.contains(a) then generator(variables.indexOf(a))
       else {
@@ -31,14 +30,14 @@ object AlgebraicNumber {
       }
     }
 
-    extension (ring: PolynomialWithModInverse[T, C, N]) def apply(s: T*) = {
+    extension (ring: PolynomialOverFieldWithGB[T, C, N]) def apply(s: T*) = {
       same(s*)
       this
     }
   }
 
-  abstract class Conv[C, N : {Numeric, ClassTag}](using PolynomialWithModInverse[Element[C, Array[N]], C, N]) extends Impl[Element[C, Array[N]], C, N] with Field.Conv[Element[C, Array[N]]] {
-    def this(ring: Field[C])(pp: PowerProduct[N]) = this(using summon, summon, new PolynomialOverFieldWithGB(ring, pp))
+  abstract class Conv[C, N : {Numeric, ClassTag}](using PolynomialOverFieldWithGB[Element[C, Array[N]], C, N]) extends Impl[Element[C, Array[N]], C, N] with Field.Conv[Element[C, Array[N]]] {
+    def this(ring: Field[C])(pp: PowerProduct[N]) = this(using summon, summon, new scas.polynomial.tree.growable.PolynomialOverFieldWithGB(ring, pp))
     def this(degree: N)(ring: Field[C])(variables: Variable*) = this(ring)(new Lexicographic(degree)(variables*))
     def instance: Conv[C, N]
   }

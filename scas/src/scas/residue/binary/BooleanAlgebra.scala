@@ -1,7 +1,7 @@
 package scas.residue.binary
 
 import scas.structure.BooleanRing
-import scas.polynomial.binary.Polynomial
+import scas.polynomial.binary.PolynomialWithGB
 import scas.power.compact.binary.{PowerProduct, Lexicographic}
 import scas.power.compact.degree.DegreeReverseLexicographic
 import scas.util.{Conversion, unary_~}
@@ -9,8 +9,8 @@ import scas.variable.Variable
 import scas.base.Boolean
 import BooleanAlgebra.{Conv, Element}
 
-class BooleanAlgebra(using Polynomial[Element[Int], Boolean]) extends Conv {
-  def this(pp: PowerProduct) = this(using new scas.polynomial.tree.binary.mutable.Polynomial(using Boolean, pp))
+class BooleanAlgebra(using PolynomialWithGB[Element[Int], Boolean]) extends Conv {
+  def this(pp: PowerProduct) = this(using new scas.polynomial.tree.binary.mutable.PolynomialWithGB(using Boolean, pp))
   def this(variables: Variable*) = this(new Lexicographic(variables*))
   given instance: BooleanAlgebra = this
 }
@@ -25,7 +25,7 @@ object BooleanAlgebra {
     }
   }
 
-  abstract class Conv(using Polynomial[Element[Int], Boolean]) extends Impl with BooleanRing.Conv[Element[Int]] {
+  abstract class Conv(using PolynomialWithGB[Element[Int], Boolean]) extends Impl with BooleanRing.Conv[Element[Int]] {
     def instance: Conv
   }
 

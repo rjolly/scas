@@ -3,7 +3,7 @@ package scas.residue
 import scala.reflect.ClassTag
 import scas.math.Numeric
 import scas.structure.BooleanRing
-import scas.polynomial.Polynomial
+import scas.polynomial.PolynomialWithGB
 import scas.power.{PowerProduct, Lexicographic}
 import scas.power.degree.DegreeReverseLexicographic
 import scas.variable.Variable
@@ -12,8 +12,8 @@ import scas.base.{BigInteger, Boolean}
 import BigInteger.given
 import BooleanAlgebra.{Conv, Element}
 
-class BooleanAlgebra[N : {Numeric, ClassTag}](using Polynomial[Element[Array[N]], Boolean, Array[N]]) extends Conv[N] {
-  def this(pp: PowerProduct[Array[N]]) = this(using summon, summon, new scas.polynomial.tree.mutable.Polynomial(using Boolean, pp))
+class BooleanAlgebra[N : {Numeric, ClassTag}](using PolynomialWithGB[Element[Array[N]], Boolean, Array[N]]) extends Conv[N] {
+  def this(pp: PowerProduct[Array[N]]) = this(using summon, summon, new scas.polynomial.tree.mutable.PolynomialWithGB(using Boolean, pp))
   def this(degree: N)(variables: Variable*) = this(new Lexicographic(degree)(variables*))
   given instance: BooleanAlgebra[N] = this
 }
@@ -36,7 +36,7 @@ object BooleanAlgebra {
     }
   }
 
-  abstract class Conv[N : {Numeric, ClassTag}](using Polynomial[Element[Array[N]], Boolean, Array[N]]) extends Impl[Array[N]] with BooleanRing.Conv[Element[Array[N]]] {
+  abstract class Conv[N : {Numeric, ClassTag}](using PolynomialWithGB[Element[Array[N]], Boolean, Array[N]]) extends Impl[Array[N]] with BooleanRing.Conv[Element[Array[N]]] {
     def instance: Conv[N]
   }
 
