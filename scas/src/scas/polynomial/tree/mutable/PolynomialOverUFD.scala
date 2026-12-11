@@ -6,6 +6,6 @@ import scas.power.PowerProduct
 import scas.polynomial.mutable.TreePolynomial
 import scas.polynomial.TreePolynomial.Element
 
-class PolynomialOverUFD[C : UniqueFactorizationDomain, M : PowerProduct] extends TreePolynomial[C, M] with scas.polynomial.PolynomialOverUFD[Element[C, M], C, M] with Ring.Conv[Element[C, M]] {
+class PolynomialOverUFD[C : UniqueFactorizationDomain, M : PowerProduct] extends TreePolynomial[C, M] with scas.polynomial.PolynomialWithGB[Element[C, M], C, M] with scas.polynomial.PolynomialOverUFD[Element[C, M], C, M] with Ring.Conv[Element[C, M]] {
   given instance: PolynomialOverUFD[C, M] = this
 }

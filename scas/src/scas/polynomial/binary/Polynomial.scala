@@ -1,19 +1,51 @@
 package scas.polynomial.binary
 
-import scas.polynomial.gb.{GBEngine, GMEngine}
-import scas.polynomial.BinaryPolynomial
-import Polynomial.{WithSugar, WithSignature}
+import scala.compiletime.deferred
+import scala.annotation.targetName
+import scas.power.compact.binary.PowerProduct
+import scas.base.BigInteger.given
 
-trait Polynomial[T, C] extends BinaryPolynomial[T, C] {
-  extension (xs: List[T]) {
-    override def gb(tail: Boolean) = new GBEngine(tail)(using pp.relaxed, this).gb(xs*)
-    override def gm(tail: Boolean) = new GMEngine(tail)(using pp.relaxed, this).gb(xs*)
+trait Polynomial[T, C] extends scas.polynomial.Polynomial[T, C, Array[Int]] {
+  given pp: PowerProduct = deferred
+  def apply(d: Int): T = this((pp.generator(d), ring.zero))
+  override def normalize(x: T) = {
+    if (x.isDefining) then x
+    else super.normalize(x)
   }
-  override def sugar = new WithSugar(using this)
-  override def signature(dimension: Int) = new WithSignature(dimension)(using this)
-}
-
-object Polynomial {
-  class WithSugar[T, C](using Polynomial[T, C]) extends PolynomialWithSugar[T, C]
-  class WithSignature[T, C](val dimension: Int)(using Polynomial[T, C]) extends PolynomialWithSignature[T, C]
+  override def s_polynomial(x: T, y: T) = {
+    if x.isDefining then {
+      if y.isDefining then ???
+      else y%* pp.generator(x.index)
+    } else {
+      if y.isDefining then x%* pp.generator(y.index)
+      else super.s_polynomial(x, y)
+    }
+  }
+  extension (x: T) {
+    def defining = this(x.index)
+    def index = super.headPowerProduct(x).dependencyOnVariables(0)
+    def isDefining = !x.isZero && x.headCoefficient.isZero
+    override def headPowerProduct = {
+      val m = pp.relaxed.convert(super.headPowerProduct(x))(pp)
+      if x.isDefining then pp.relaxed.\(m)(2) else m
+    }
+    @targetName("coef") override def coefficient(y: T): T = this(x.coefficient(super.headPowerProduct(y)))
+    override def coefficient(m: Array[Int]) = super.coefficient(x)(m)
+    override def reduce(ys: T*) = {
+      if x.isDefining then x
+      else super.reduce(x)(ys.filterNot(_.isDefining)*)
+    }
+    override def tailReduce(ys: T*) = {
+      if x.isDefining then x
+      else super.tailReduce(x)(ys.filterNot(_.isDefining)*)
+    }
+    override def reduceCompletely(tail: Boolean, ys: T*) = {
+      if x.isDefining then x
+      else super.reduceCompletely(x)(tail, ys.filterNot(_.isDefining)*)
+    }
+    override def remainder(ys: T*) = {
+      if x.isDefining then x
+      else super.remainder(x)(ys.filterNot(_.isDefining)*)
+    }
+  }
 }
