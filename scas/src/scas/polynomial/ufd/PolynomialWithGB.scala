@@ -21,9 +21,3 @@ trait PolynomialWithGB[T[M], C, M](using ClassTag[T[M]]) extends PolynomialOverU
     primitivePart(p / v)%* ring.gcd(a, b)
   }
 }
-
-object PolynomialWithGB {
-  class Residue[T[M], C, M](using PolynomialWithGB[T, C, M], ClassTag[T[M]]) extends scas.residue.Residue[T[M], C, M] {
-    override given ring: PolynomialWithGB[T, C, M] = summon
-  }
-}

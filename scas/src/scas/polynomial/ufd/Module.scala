@@ -4,11 +4,11 @@ import scala.reflect.ClassTag
 import scas.module.ArrayModule
 import scas.power.PowerProduct
 import scas.power.POT.Element
-import PolynomialWithGB.Residue
+import scas.residue.Residue
 
 class Module[T[M], C, M](using ring: PolynomialWithGB[T, C, M])(name: String, dimension: Int)(using ClassTag[T[M]]) extends ArrayModule[T[M]](dimension) {
   def nbvars = ring.pp.nbvars
-  given s: Residue[T, C, Element[M]] = new Residue(using ring.embedding(name, dimension))
+  given s: Residue[T[Element[M]], C, Element[M]] = new Residue.Impl(ring.embedding(name, dimension))
   s.update((for i <- 0 until dimension; j <- i until dimension yield s.generator(nbvars + i) * s.generator(nbvars + j))*)
   given pp: PowerProduct[Element[M]] = s.ring.pp
   extension (xs: List[Array[T[M]]]) def gb = xs.map(_.convertTo).gb.map(_.convertFrom)
