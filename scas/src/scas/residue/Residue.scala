@@ -4,13 +4,15 @@ import scala.annotation.targetName
 import scala.compiletime.deferred
 import scala.reflect.ClassTag
 import scas.math.Numeric
-import scas.power.Lexicographic
+import scas.power.{PowerProduct, Lexicographic}
 import scas.power.degree.DegreeReverseLexicographic
 import scas.structure.commutative.UniqueFactorizationDomain
 import scas.util.{Conversion, unary_~}
 import scas.polynomial.Polynomial
 import scas.module.ArrayModule
+import scas.structure.Ring
 import scas.variable.Variable
+import scas.polynomial.TreePolynomial.Element
 import scas.prettyprint.Show.given
 
 trait Residue[T : ClassTag, C, M] extends scas.structure.Residue[T, T] {
@@ -60,7 +62,13 @@ trait Residue[T : ClassTag, C, M] extends scas.structure.Residue[T, T] {
 }
 
 object Residue {
-  def apply[C, N : {Numeric, ClassTag}, S : Conversion[Variable]](degree: N)(ring: UniqueFactorizationDomain[C])(s: S*) = new ResidueOverUFD(degree)(ring)(s.map(~_)*)
-  inline def inlined[C, N : {Numeric, ClassTag}, S : Conversion[Variable]](degree: N)(ring: UniqueFactorizationDomain[C])(s: S*) = new ResidueOverUFD(ring)(Lexicographic.inlined(degree)(s*))
-  inline def degreeReverse[C, N : {Numeric, ClassTag}, S : Conversion[Variable]](degree: N)(ring: UniqueFactorizationDomain[C])(s: S*) = new ResidueOverUFD(ring)(DegreeReverseLexicographic.inlined(degree)(s*))
+  def apply[C, N : {Numeric, ClassTag}, S : Conversion[Variable]](degree: N)(ring: UniqueFactorizationDomain[C])(s: S*) = new Conv(degree)(ring)(s.map(~_)*)
+  inline def inlined[C, N : {Numeric, ClassTag}, S : Conversion[Variable]](degree: N)(ring: UniqueFactorizationDomain[C])(s: S*) = new Conv(ring)(Lexicographic.inlined(degree)(s*))
+  inline def degreeReverse[C, N : {Numeric, ClassTag}, S : Conversion[Variable]](degree: N)(ring: UniqueFactorizationDomain[C])(s: S*) = new Conv(ring)(DegreeReverseLexicographic.inlined(degree)(s*))
+
+  class Conv[C, N : {Numeric, ClassTag}](using Polynomial[Element[C, Array[N]], C, Array[N]]) extends Residue[Element[C, Array[N]], C, Array[N]] with Ring.Conv[Element[C, Array[N]]] {
+    def this(ring: Ring[C])(pp: PowerProduct[Array[N]]) = this(using summon, summon, new scas.polynomial.tree.mutable.Polynomial(using ring, pp))
+    def this(degree: N)(ring: Ring[C])(variables: Variable*) = this(ring)(new Lexicographic(degree)(variables*))
+    given instance: Conv[C, N] = this
+  }
 }
