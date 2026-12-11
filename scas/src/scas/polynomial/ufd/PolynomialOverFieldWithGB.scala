@@ -19,4 +19,9 @@ trait PolynomialOverFieldWithGB[T[M], C, M](using ClassTag[T[M]]) extends Polyno
     assert (p.isUnit)
     q / p
   }
+
+  extension (ring: Field[C]) override def apply(s: T[M]*): PolynomialOverFieldWithGB[T, C, M] = {
+    same(s*)
+    this
+  }
 }

@@ -2,6 +2,7 @@ package scas.polynomial.ufd
 
 import scala.reflect.ClassTag
 import scas.power.{PowerProduct, ModifiedPOT}
+import scas.structure.commutative.UniqueFactorizationDomain
 import scas.module.Array
 import scas.base.BigInteger
 import BigInteger.given
@@ -19,5 +20,10 @@ trait PolynomialWithGB[T[M], C, M](using ClassTag[T[M]]) extends PolynomialOverU
     )
     val Array(_, u, v) = list.last
     primitivePart(p / v)%* ring.gcd(a, b)
+  }
+
+  extension (ring: UniqueFactorizationDomain[C]) override def apply(s: T[M]*): PolynomialWithGB[T, C, M] = {
+    same(s*)
+    this
   }
 }
