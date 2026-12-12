@@ -13,7 +13,7 @@ import BigInteger.given
 import BooleanAlgebra.{Conv, Element}
 
 class BooleanAlgebra[N : {Numeric, ClassTag}](using PolynomialWithGB[Element[Array[N]], Boolean, Array[N]]) extends Conv[N] {
-  def this(pp: PowerProduct[Array[N]]) = this(using summon, summon, new scas.polynomial.tree.mutable.Polynomial(using Boolean, pp))
+  def this(pp: PowerProduct[Array[N]]) = this(using summon, summon, new scas.polynomial.tree.mutable.PolynomialOverField(using Boolean, pp))
   def this(degree: N)(variables: Variable*) = this(new Lexicographic(degree)(variables*))
   given instance: BooleanAlgebra[N] = this
 }
