@@ -4,7 +4,7 @@ import scas.polynomial.TreePolynomial.Element
 
 trait TreePolynomial[C, M] extends scas.polynomial.TreePolynomial[C, M] with Polynomial[Element[C, M], C, M] {
   extension (x: Element[C, M]) {
-    override def subtract(m: M, c: C, y: Element[C, M]) = {
+    def _subtract(m: M, c: C, y: Element[C, M]) = {
       val ys = y.entrySet.iterator
       while ys.hasNext do {
         val sa = ys.next
@@ -20,7 +20,7 @@ trait TreePolynomial[C, M] extends scas.polynomial.TreePolynomial[C, M] with Pol
       x
     }
 
-    override def map(f: C => C) = {
+    def map(f: C => C) = {
       val xs = x.entrySet.iterator
       while xs.hasNext do {
         val sa = xs.next

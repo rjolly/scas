@@ -6,19 +6,15 @@ import scas.polynomial.PolynomialWithSugar.Element
 
 trait PolynomialWithSugar[T, C, M] extends scas.polynomial.PolynomialWithSugar[T, C, M] with Polynomial[Element[T], C, M] {
   given factory: Polynomial[T, C, M] = deferred
-  def unmodifiable(x: Element[T]) = {
-    val (p, e) = x
-    (factory.unmodifiable(p), e)
-  }
   def modifiable(x: Element[T]) = {
     val (p, e) = x
     (factory.modifiable(p), e)
   }
   extension (x: Element[T]) {
-    override def subtract(m: M, c: C, y: Element[T]) = {
+    override def _subtract(m: M, c: C, y: Element[T]) = {
       val (p, e) = x
       val (q, f) = y
-      (p.subtract(m, c, q), max(e, f + m.degree))
+      (p._subtract(m, c, q), max(e, f + m.degree))
     }
     override def map(f: C => C) = {
       val (p, e) = x

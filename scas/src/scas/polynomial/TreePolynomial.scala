@@ -1,16 +1,15 @@
 package scas.polynomial
 
-import java.util.{SortedMap, TreeMap, Collections}
+import java.util.{SortedMap, TreeMap}
 import scala.jdk.CollectionConverters.MapHasAsScala
 import TreePolynomial.Element
 
 trait TreePolynomial[C, M] extends Polynomial[Element[C, M], C, M] {
-  def unmodifiable(x: Element[C, M]): Element[C, M] = Collections.unmodifiableSortedMap(x)
   def modifiable(x: Element[C, M]): Element[C, M] = new TreeMap(x)
   def apply(s: (M, C)*) = {
     val r = new TreeMap[M, C](pp.reverse)
     for (m, c) <- s do r.put(m, c)
-    unmodifiable(r)
+    r
   }
 
   extension (x: Element[C, M]) def add(y: Element[C, M]) = {
@@ -19,7 +18,7 @@ trait TreePolynomial[C, M] extends Polynomial[Element[C, M], C, M] {
       val c = r.getOrElse(t, ring.zero) + b
       if c.isZero then r.remove(t) else r.put(t, c)
     }
-    unmodifiable(r)
+    r
   }
 
   extension (x: Element[C, M]) {
@@ -50,7 +49,7 @@ trait TreePolynomial[C, M] extends Polynomial[Element[C, M], C, M] {
         val (m, c) = f(s, a)
         if !c.isZero then r.put(m, c)
       }
-      unmodifiable(r)
+      r
     }
 
     override def sort = x

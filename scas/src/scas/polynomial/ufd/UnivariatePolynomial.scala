@@ -9,11 +9,7 @@ import PolynomialWithRepr.Element
 import UnivariatePolynomial.Repr
 
 trait UnivariatePolynomial[T : ClassTag, C, M] extends PolynomialWithModInverse[T, C, M] with EuclidianDomain[T] {
-  override def gcd(x: T, y: T) = {
-    val (a, p) = contentAndPrimitivePart(x)
-    val (b, q) = contentAndPrimitivePart(y)
-    primitivePart(gcd1(p, q))%* ring.gcd(a, b)
-  }
+  override def gcd(x: T, y: T) = monic(gcd1(x, y))
   @tailrec final def gcd1(x: T, y: T): T = if y.isZero then x else gcd1(y, x.reduce(y))
   extension (x: T) def modInverse(mods: T*) = {
     assert (mods.length == 1)

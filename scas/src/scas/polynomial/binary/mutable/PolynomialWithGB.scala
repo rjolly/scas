@@ -2,7 +2,7 @@ package scas.polynomial.binary.mutable
 
 import PolynomialWithGB.{WithSugar, WithSignature}
 
-trait PolynomialWithGB[T, C] extends Polynomial[T, C] with scas.polynomial.binary.PolynomialWithGB[T, C] with scas.polynomial.mutable.PolynomialWithGB[T, C, Array[Int]] {
+trait PolynomialWithGB[T, C] extends Polynomial[T, C] with scas.polynomial.mutable.PolynomialWithGB[T, C, Array[Int]] with scas.polynomial.binary.PolynomialWithGB[T, C] {
   override def sugar = new WithSugar(using this)
   override def signature(dimension: Int) = new WithSignature(dimension)(using this)
 }

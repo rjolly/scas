@@ -12,7 +12,7 @@ trait TreePolynomial[C] extends Polynomial[Element[C], C] with scas.polynomial.T
         val d = r.getOrElse(m, ring.zero) + c
         if d.isZero then r.remove(m) else r.put(m, d)
       }
-      unmodifiable(r)
+      r
     }
   }
 }

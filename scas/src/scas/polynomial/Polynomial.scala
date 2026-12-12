@@ -164,7 +164,7 @@ trait Polynomial[T : ClassTag, C, M] extends Ring[T] with AlgebraOverRing[T, C] 
 
     def reduce(ys: T*): T = x.reduce(false, ys*)
     def tailReduce(ys: T*): T = x.tailReduce(false, ys*)
-    def mainReduce(tail: Boolean, ys: T*): T = x.reduce(false, tail, ys*)
+    def mainReduce(tail: Boolean, ys: T*) = x.reduce(false, tail, ys*)
     final def reduce(strict: Boolean, tail: Boolean, ys: T*): T = if tail then x.reduce(strict, ys*).tailReduce(strict, ys*) else x.reduce(strict, ys*)
     def remainder(ys: T*) = x.reduce(true, true, ys*)
 
@@ -219,17 +219,15 @@ trait Polynomial[T : ClassTag, C, M] extends Ring[T] with AlgebraOverRing[T, C] 
 
     def reduce(m: M, a: C, y: T, b: C, strict: Boolean) = (x%* b).subtract(m, a, y)
 
-    def reduce(m: M, a: C, y: T, b: C): T = reduce(m, a, y, b, false)
+    def reduce(m: M, a: C, y: T, b: C): T = x.reduce(m, a, y, b, false)
 
     def subtract(m: M, c: C, y: T) = x + y.multiply(m, -c)
 
     def multiply(m: M, c: C) = x.map((s, a) => (s * m, a * c))
 
-    def multiplyRight(c: C) = x.map(a => a * c)
+    def multiplyRight(c: C) = x.map((s, a) => (s, a * c))
 
     def map(f: (M, C) => (M, C)): T
-
-    def map(f: C => C): T = x.map((s, a) => (s, f(a)))
 
     def sort = this(x.toSeq.sortBy((s, _) => s)(using pp.reverse)*)
   }

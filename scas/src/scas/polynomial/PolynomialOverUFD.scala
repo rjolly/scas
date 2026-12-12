@@ -2,6 +2,7 @@ package scas.polynomial
 
 import scala.compiletime.deferred
 import scas.structure.commutative.UniqueFactorizationDomain
+import scas.base.BigInteger.given
 import scas.base.Boolean.given
 
 trait PolynomialOverUFD[T, C, M] extends Polynomial[T, C, M] {
@@ -21,7 +22,7 @@ trait PolynomialOverUFD[T, C, M] extends Polynomial[T, C, M] {
         (x%* b0).subtract(m, a0, y)
       }
     }
-    def divideRight(c: C) = x.map(a => a / c)
+    def divideRight(c: C) = x.map((s, a) => (s, a / c))
     def %/ (c: C) = x.divideRight(c)
   }
   def content(x: T) = {
@@ -29,7 +30,7 @@ trait PolynomialOverUFD[T, C, M] extends Polynomial[T, C, M] {
       val (_, a) = r
       ring.gcd(l, a)
     }
-    if x.signum < 0 then -c else c
+    c * ring.fromInt(x.signum)
   }
   def contentAndPrimitivePart(x: T) = {
     if x.isZero then (ring.zero, zero) else {
