@@ -6,7 +6,7 @@ import scala.reflect.ClassTag
 import scas.module.ArrayModule
 import PolynomialWithRepr.Element
 
-trait PolynomialWithRepr[T, C, M] extends ImmutablePolynomial[Element[T], C, M] {
+trait PolynomialWithRepr[T, C, M] extends Polynomial[Element[T], C, M] {
   def dimension: Int
   given ClassTag[T] = deferred
   given factory: Polynomial[T, C, M] = deferred
@@ -43,10 +43,6 @@ trait PolynomialWithRepr[T, C, M] extends ImmutablePolynomial[Element[T], C, M] 
     override def multiply(m: M, c: C) = {
       val (p, e) = x
       (p.multiply(m, c), e%* factory(m, c))
-    }
-    override def multiplyRight(c: C) = {
-      val (p, e) = x
-      (p%* c, e%* factory(c))
     }
     def map(f: (M, C) => (M, C)) = {
       val (p, e) = x

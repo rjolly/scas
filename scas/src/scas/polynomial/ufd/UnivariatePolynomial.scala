@@ -4,11 +4,11 @@ import scala.reflect.ClassTag
 import scala.annotation.tailrec
 import scas.structure.commutative.{EuclidianDomain, Field}
 import scas.power.PowerProduct
-import scas.polynomial.PolynomialWithRepr
+import scas.polynomial.{PolynomialWithRepr, ImmutablePolynomial}
 import PolynomialWithRepr.Element
 import UnivariatePolynomial.Repr
 
-trait UnivariatePolynomial[T : ClassTag, C, M] extends PolynomialWithModInverse[T, C, M] with EuclidianDomain[T] {
+trait UnivariatePolynomial[T : ClassTag, C, M] extends ImmutablePolynomial[T, C, M] with PolynomialWithModInverse[T, C, M] with EuclidianDomain[T] {
   override def gcd(x: T, y: T) = {
     val (a, p) = contentAndPrimitivePart(x)
     val (b, q) = contentAndPrimitivePart(y)
