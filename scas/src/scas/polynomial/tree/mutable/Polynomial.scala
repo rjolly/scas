@@ -4,7 +4,12 @@ import scas.structure.Ring
 import scas.power.PowerProduct
 import scas.polynomial.mutable.TreePolynomial
 import scas.polynomial.TreePolynomial.Element
+import Polynomial.Conv
 
-class Polynomial[C : Ring, M : PowerProduct] extends TreePolynomial[C, M] with Ring.Conv[Element[C, M]] {
+class Polynomial[C : Ring, M : PowerProduct] extends Conv[C, M] {
   given instance: Polynomial[C, M] = this
+}
+
+object Polynomial {
+  trait Conv[C, M] extends TreePolynomial[C, M] with Ring.Conv[Element[C, M]]
 }
