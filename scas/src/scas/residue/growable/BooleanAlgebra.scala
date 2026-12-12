@@ -10,7 +10,7 @@ import BigInteger.given
 import BooleanAlgebra.{Impl, Element}
 
 open class BooleanAlgebra[N : {Numeric, ClassTag}](using PolynomialWithGB[Element[N], Boolean, N]) extends Impl[N] {
-  def this(pp: PowerProduct[N]) = this(using summon, summon, new scas.polynomial.tree.growable.Polynomial(Boolean, pp))
+  def this(pp: PowerProduct[N]) = this(using summon, summon, new scas.polynomial.tree.growable.PolynomialOverField(Boolean, pp))
   def this(degree: N)(variables: Variable*) = this(new Lexicographic(degree)(variables*))
 }
 
