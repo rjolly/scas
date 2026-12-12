@@ -15,10 +15,6 @@ trait UnivariatePolynomial[T : ClassTag, C, M] extends PolynomialWithModInverse[
     primitivePart(gcd1(p, q))%* ring.gcd(a, b)
   }
   @tailrec final def gcd1(x: T, y: T): T = if y.isZero then x else gcd1(y, x.reduce(y))
-  extension (x: T) {
-    override def reduce(m: M, a: C, y: T, b: C, strict: Boolean) = x.subtract(m, a / b, y)
-    override def reduce(ys: T*) = super.reduce(x)(ys*)
-  }
   extension (x: T) def modInverse(mods: T*) = {
     assert (mods.length == 1)
     val s = new Repr(using this)(1)
