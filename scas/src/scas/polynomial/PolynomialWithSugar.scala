@@ -6,7 +6,7 @@ import scas.polynomial.gb.SugarEngine
 import scas.base.BigInteger, BigInteger.{max, given}
 import PolynomialWithSugar.Element
 
-trait PolynomialWithSugar[T, C, M] extends Polynomial[Element[T], C, M] {
+trait PolynomialWithSugar[T, C, M] extends ImmutablePolynomial[Element[T], C, M] {
   given factory: Polynomial[T, C, M] = deferred
   def apply(s: (M, C)*) = this(factory(s*))
   def apply(p: T) = (p, p.degree)

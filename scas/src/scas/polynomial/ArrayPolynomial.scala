@@ -6,7 +6,7 @@ import scala.compiletime.deferred
 import scas.power.offset.ArrayPowerProduct
 import ArrayPolynomial.Element
 
-trait ArrayPolynomial[C, N] extends Polynomial[Element[C, N], C, Array[N]] {
+trait ArrayPolynomial[C, N] extends ImmutablePolynomial[Element[C, N], C, Array[N]] {
   given pp: ArrayPowerProduct[N] = deferred
   given ClassTag[N] = deferred
   given ClassTag[C] = deferred

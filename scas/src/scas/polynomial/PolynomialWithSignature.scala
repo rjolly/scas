@@ -6,7 +6,7 @@ import scas.polynomial.gb.SignatureEngine
 import scas.power.{PowerProduct, POT}
 import PolynomialWithSignature.Element
 
-trait PolynomialWithSignature[T, C, M] extends Polynomial[Element[T, M], C, M] {
+trait PolynomialWithSignature[T, C, M] extends ImmutablePolynomial[Element[T, M], C, M] {
   def dimension: Int
   given factory: Polynomial[T, C, M] = deferred
   given module: POT[M] = new POT(pp)("e", dimension)
