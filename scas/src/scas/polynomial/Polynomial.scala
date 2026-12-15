@@ -123,6 +123,11 @@ trait Polynomial[T : ClassTag, C, M] extends Ring[T] with AlgebraOverRing[T, C] 
 
     def iterator(m: M): Iterator[(M, C)] = x.iterator.dropWhile((s, _) => s > m)
 
+    def partition(p: ((M, C)) => Boolean) = {
+      val (a, b) = x.toSeq.partition(p)
+      (this(a*), this(b*))
+    }
+
     def toSeq = x.iterator.toSeq
 
     def size: Int

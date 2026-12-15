@@ -44,5 +44,16 @@ trait Polynomial[T, C] extends scas.polynomial.PolynomialOverField[T, C, Array[I
       if x.isDefining then x
       else super.remainder(x)(ys.filterNot(_.isDefining)*)
     }
+    override def multiply(m: Array[Int], c: C) = x%* m
+    @targetName("ppMultiplyRight") override def %* (m: Array[Int]) = {
+      val (a, b) = x.partition((s, _) => pp.coprime(s, m))
+      super.%*(a)(m).subtract(m, b)
+    }
+    def subtract(m: Array[Int], y: T): T = {
+      y.iterator.foldLeft(x) { (l, r) =>
+        val (s, a) = r
+        l + this(s * m, a)
+      }
+    }
   }
 }
