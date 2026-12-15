@@ -8,10 +8,6 @@ trait PolynomialWithGB[T, C] extends Polynomial[T, C] with scas.polynomial.mutab
 }
 
 object PolynomialWithGB {
-  class WithSugar[T, C](using Polynomial[T, C]) extends scas.polynomial.binary.PolynomialWithSugar[T, C] with scas.polynomial.mutable.PolynomialWithSugar[T, C, Array[Int]] {
-    override given factory: Polynomial[T, C] = summon
-  }
-  class WithSignature[T, C](val dimension: Int)(using Polynomial[T, C]) extends scas.polynomial.binary.PolynomialWithSignature[T, C] with scas.polynomial.mutable.PolynomialWithSignature[T, C, Array[Int]] {
-    override given factory: Polynomial[T, C] = summon
-  }
+  class WithSugar[T, C](using Polynomial[T, C]) extends PolynomialWithSugar[T, C]
+  class WithSignature[T, C](val dimension: Int)(using Polynomial[T, C]) extends PolynomialWithSignature[T, C]
 }

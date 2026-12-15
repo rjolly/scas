@@ -6,7 +6,7 @@ import scas.polynomial.gb.SugarEngine
 import scas.power.compact.binary.PowerProduct
 import scas.polynomial.PolynomialWithSugar.Element
 
-trait PolynomialWithSugar[T, C] extends scas.polynomial.PolynomialWithSugar[T, C, Array[Int]] with Polynomial[Element[T], C] {
+trait PolynomialWithSugar[T, C] extends Polynomial[Element[T], C] with scas.polynomial.PolynomialWithSugar[T, C, Array[Int]] {
   given factory: Polynomial[T, C] = deferred
   override given ring: Field[C] = factory.ring
   override given pp: PowerProduct = factory.pp

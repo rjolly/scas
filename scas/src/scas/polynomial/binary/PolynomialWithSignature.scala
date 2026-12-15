@@ -6,7 +6,7 @@ import scas.polynomial.gb.SignatureEngine
 import scas.power.compact.binary.PowerProduct
 import PolynomialWithSignature.Element
 
-trait PolynomialWithSignature[T, C] extends scas.polynomial.PolynomialWithSignature[T, C, Array[Int]] with Polynomial[Element[T], C] {
+trait PolynomialWithSignature[T, C] extends Polynomial[Element[T], C] with scas.polynomial.PolynomialWithSignature[T, C, Array[Int]] {
   given factory: Polynomial[T, C] = deferred
   override given ring: Field[C] = factory.ring
   override given pp: PowerProduct = factory.pp
