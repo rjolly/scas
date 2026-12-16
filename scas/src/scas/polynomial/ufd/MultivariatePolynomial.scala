@@ -17,7 +17,7 @@ trait MultivariatePolynomial[T[C], C, N] extends PolynomialOverUFD[T[C], C, Arra
   } else {
     val (a, p) = contentAndPrimitivePart(x)
     val (b, q) = contentAndPrimitivePart(y)
-    primitivePart(gcd1(p, q))%* ring.gcd(a, b)
+    normalize(gcd1(p, q))%* ring.gcd(a, b)
   }
   extension (x: T[C]) def convertTo: T[T[C]] = x.iterator.foldLeft(s.zero) { (l, r) =>
     val (m, c) = r

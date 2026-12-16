@@ -19,7 +19,7 @@ trait PolynomialWithGB[T[M], C, M](using ClassTag[T[M]]) extends PolynomialOverU
       Array(q, 0, 1)
     )
     val Array(_, u, v) = list.last
-    primitivePart(p / v)%* ring.gcd(a, b)
+    normalize(p / v)%* ring.gcd(a, b)
   }
 
   extension (ring: UniqueFactorizationDomain[C]) override def apply(s: T[M]*): PolynomialWithGB[T, C, M] = {

@@ -11,6 +11,10 @@ trait PolynomialWithSugar[T, C, M] extends scas.polynomial.PolynomialWithSugar[T
     (factory.modifiable(p), e)
   }
   extension (x: Element[T]) {
+    override def _normalize = {
+      val (p, e) = x
+      (p._normalize, e)
+    }
     override def _subtract(m: M, c: C, y: Element[T]) = {
       val (p, e) = x
       val (q, f) = y

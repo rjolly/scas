@@ -28,7 +28,7 @@ object GBEngine {
     def process(pa: P): Unit = {
       if !b_criterion(pa) then {
         logger.config(pa.show)
-        val p = normalize(s_polynomial(pa.i.poly, pa.j.poly).mainReduce(tail, polys.map(_._1).toSeq*))
+        val p = s_polynomial(pa.i.poly, pa.j.poly).mainReduce(tail, polys.map(_._1).toSeq*)
         if !p.isZero then update(p)
         npairs += 1
       }

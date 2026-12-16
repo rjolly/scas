@@ -2,12 +2,11 @@ package scas.polynomial
 
 import scala.compiletime.deferred
 import scas.structure.commutative.UniqueFactorizationDomain
-import scas.base.BigInteger.given
 import scas.base.Boolean.given
 
 trait PolynomialOverUFD[T, C, M] extends Polynomial[T, C, M] {
   given ring: UniqueFactorizationDomain[C] = deferred
-  override def normalize(x: T) = primitivePart(x)
+  override def normalize(x: T) = abs(primitivePart(x))
   extension (x: T) {
     override def factorOf(s: M, a: C, strict: Boolean) = {
       val (t, b) = x.head
@@ -25,18 +24,13 @@ trait PolynomialOverUFD[T, C, M] extends Polynomial[T, C, M] {
     def divideRight(c: C) = x.map((s, a) => (s, a / c))
     def %/ (c: C) = x.divideRight(c)
   }
-  def content(x: T) = {
-    val c = x.iterator.foldLeft(ring.zero) { (l, r) =>
-      val (_, a) = r
-      ring.gcd(l, a)
-    }
-    c * ring.fromInt(x.signum)
+  def content(x: T) = x.iterator.foldLeft(ring.zero) { (l, r) =>
+    val (_, a) = r
+    ring.gcd(l, a)
   }
-  def contentAndPrimitivePart(x: T) = {
-    if x.isZero then (ring.zero, zero) else {
-      val c = content(x)
-      (c, x%/ c)
-    }
+  def contentAndPrimitivePart(x: T) = if x.isZero then (ring.zero, zero) else {
+    val c = content(x)
+    (c, x%/ c)
   }
   def primitivePart(x: T) = { val (c, p) = contentAndPrimitivePart(x) ; p }
 }

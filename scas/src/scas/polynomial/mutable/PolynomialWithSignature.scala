@@ -11,6 +11,10 @@ trait PolynomialWithSignature[T, C, M] extends scas.polynomial.PolynomialWithSig
     (factory.modifiable(p), e)
   }
   extension (x: Element[T, M]) {
+    override def _normalize = {
+      val (p, e) = x
+      (p._normalize, e)
+    }
     override def _subtract(m: M, c: C, y: Element[T, M]) = {
       val (p, e) = x
       val (q, f) = y
