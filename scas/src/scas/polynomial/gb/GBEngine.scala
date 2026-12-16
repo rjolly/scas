@@ -28,14 +28,11 @@ object GBEngine {
     def process(pa: P): Unit = {
       if !b_criterion(pa) then {
         logger.config(pa.show)
-        val p = normalize(s_polynomial(pa.i.poly, pa.j.poly).reduce(polys.map(_._1).toSeq*))
+        val p = normalize(s_polynomial(pa.i.poly, pa.j.poly).mainReduce(tail, polys.map(_._1).toSeq*))
         if !p.isZero then update(p)
         npairs += 1
       }
       remove(pa)
-    }
-    extension (x: T) {
-      def reduce(ys: T*) = if tail then x.reduce(false, false, ys*) else x.reduce(ys*)
     }
     def b_criterion(pa: P): Boolean = {
       var k = 0
