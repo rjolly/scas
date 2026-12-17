@@ -9,7 +9,7 @@ trait Polynomial[T, C] extends scas.polynomial.PolynomialOverField[T, C, Array[I
   given pp: PowerProduct = deferred
   def apply(d: Int): T = this((pp.generator(d), ring.zero))
   override def normalize(x: T) = x
-  override def s_polynomial(x: T, y: T) = {
+  override final def s_polynomial(x: T, y: T) = {
     if x.isDefining then {
       if y.isDefining then ???
       else y%* pp.generator(x.index)
@@ -22,25 +22,25 @@ trait Polynomial[T, C] extends scas.polynomial.PolynomialOverField[T, C, Array[I
     def defining = this(x.index)
     def index = super.headPowerProduct(x).dependencyOnVariables(0)
     def isDefining = !x.isZero && x.headCoefficient.isZero
-    override def headPowerProduct = {
+    override final def headPowerProduct = {
       val m = pp.relaxed.convert(super.headPowerProduct(x))(pp)
       if x.isDefining then pp.relaxed.\(m)(2) else m
     }
-    @targetName("coef") override def coefficient(y: T): T = this(x.coefficient(super.headPowerProduct(y)))
+    @targetName("coef") override final def coefficient(y: T): T = this(x.coefficient(super.headPowerProduct(y)))
     override def coefficient(m: Array[Int]) = super.coefficient(x)(m)
-    override def reduce(ys: T*) = {
+    override final def reduce(ys: T*) = {
       if x.isDefining then x
       else super.reduce(x)(ys.filterNot(_.isDefining)*)
     }
-    override def tailReduce(ys: T*) = {
+    override final def tailReduce(ys: T*) = {
       if x.isDefining then x
       else super.tailReduce(x)(ys.filterNot(_.isDefining)*)
     }
-    override def mainReduce(tail: Boolean, ys: T*) = {
+    override final def mainReduce(tail: Boolean, ys: T*) = {
       if x.isDefining then x
       else super.mainReduce(x)(tail, ys.filterNot(_.isDefining)*)
     }
-    override def remainder(ys: T*) = {
+    override final def remainder(ys: T*) = {
       if x.isDefining then x
       else super.remainder(x)(ys.filterNot(_.isDefining)*)
     }

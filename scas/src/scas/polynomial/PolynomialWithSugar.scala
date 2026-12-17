@@ -10,7 +10,7 @@ trait PolynomialWithSugar[T, C, M] extends Polynomial[Element[T], C, M] {
   given factory: Polynomial[T, C, M] = deferred
   def apply(s: (M, C)*) = this(factory(s*))
   def apply(p: T) = (p, p.degree)
-  override def normalize(x: Element[T]) = {
+  override final def normalize(x: Element[T]) = {
     val (p, e) = x
     (factory.normalize(p), e)
   }
@@ -32,15 +32,15 @@ trait PolynomialWithSugar[T, C, M] extends Polynomial[Element[T], C, M] {
       val (q, f) = y
       (p + q, max(e, f))
     }
-    @targetName("ppMultiplyRight") override def %* (m: M) = {
+    @targetName("ppMultiplyRight") override final def %* (m: M) = {
       val (p, e) = x
       (p%* m, e + m.degree)
     }
-    override def multiply(m: M, c: C) = {
+    override final def multiply(m: M, c: C) = {
       val (p, e) = x
       (p.multiply(m, c), e + m.degree)
     }
-    def map(f: (M, C) => (M, C)) = {
+    final def map(f: (M, C) => (M, C)) = {
       val (p, e) = x
       (p.map(f), e)
     }

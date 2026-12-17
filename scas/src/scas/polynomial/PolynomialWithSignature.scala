@@ -14,7 +14,7 @@ trait PolynomialWithSignature[T, C, M] extends Polynomial[Element[T, M], C, M] {
   def apply(p: T, n: Int) = (p, module.generator(pp.nbvars + n))
   def apply(s: (M, C)*) = this(factory(s*))
   def apply(p: T) = (p, module.one)
-  override def normalize(x: Element[T, M]) = {
+  override final def normalize(x: Element[T, M]) = {
     val (p, e) = x
     (factory.normalize(p), e)
   }
@@ -36,15 +36,15 @@ trait PolynomialWithSignature[T, C, M] extends Polynomial[Element[T, M], C, M] {
       val (q, f) = y
       (p + q, max(e, f))
     }
-    @targetName("ppMultiplyRight") override def %* (m: M) = {
+    @targetName("ppMultiplyRight") override final def %* (m: M) = {
       val (p, e) = x
       (p%* m, e * m)
     }
-    override def multiply(m: M, c: C) = {
+    override final def multiply(m: M, c: C) = {
       val (p, e) = x
       (p.multiply(m, c), e * m)
     }
-    def map(f: (M, C) => (M, C)) = {
+    final def map(f: (M, C) => (M, C)) = {
       val (p, e) = x
       (p.map(f), e)
     }
