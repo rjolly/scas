@@ -23,20 +23,21 @@ object BooleanAlgebra {
   inline def degreeReverse[N : {Numeric, ClassTag}, S : Conversion[Variable]](degree: N)(s: S*) = new BooleanAlgebra(DegreeReverseLexicographic.inlined(degree)(s*))
   inline def sparseDegreeReverse[N : {Numeric, ClassTag}, S : Conversion[Variable]](degree: N)(s: S*) = new BooleanAlgebra(scas.power.sparse.Lexicographic.degreeReverse.inlined(degree)(s*))
   def binary = scas.residue.binary.BooleanAlgebra
+  def array = scas.residue.array.BooleanAlgebra
 
-  trait Impl[M] extends Residue[Element[M], Boolean, M] with BooleanRing[Element[M]] {
+  trait Impl[T, M] extends Residue[T, Boolean, M] with BooleanRing[T] {
     init
     def init: Unit = {
       update(generators.map(_.defining)*)
     }
-    extension (x: Element[M]) {
+    extension (x: T) {
       def defining = x+x\2
       override def toCode(level: Level) = ring.toCode(x)(level, " ^ ", " && ")
       override def toMathML = ring.toMathML(x)("xor", "and")
     }
   }
 
-  abstract class Conv[N : {Numeric, ClassTag}](using PolynomialWithGB[Element[Array[N]], Boolean, Array[N]]) extends Impl[Array[N]] with BooleanRing.Conv[Element[Array[N]]] {
+  abstract class Conv[N : {Numeric, ClassTag}](using PolynomialWithGB[Element[Array[N]], Boolean, Array[N]]) extends Impl[Element[Array[N]], Array[N]] with BooleanRing.Conv[Element[Array[N]]] {
     def instance: Conv[N]
   }
 

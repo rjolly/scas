@@ -1,6 +1,6 @@
 package scas.power.compact.offset.degree.binary
 
-trait PowerProduct extends scas.power.compact.offset.degree.PowerProduct with scas.power.compact.degree.binary.PowerProduct {
+trait PowerProduct extends scas.power.compact.offset.degree.PowerProduct with scas.power.compact.degree.binary.PowerProduct with scas.power.compact.offset.binary.PowerProduct {
   override def multiply(x: Array[Int], n: Int, y: Array[Int], z: Array[Int]) = {
     val k = n * length
     var i = 0

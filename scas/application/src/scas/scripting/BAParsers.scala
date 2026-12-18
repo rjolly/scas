@@ -6,9 +6,9 @@ import scas.variable.Variable
 import scas.factors.BooleanAlgebra
 import scas.residue.growable.BooleanAlgebra.Element
 
-class BAParsers(using BooleanAlgebra.Impl[Int]) extends BooleanRingParsers[Element[Int]] {
+class BAParsers(using BooleanAlgebra.Impl[Element[Int], Int]) extends BooleanRingParsers[Element[Int]] {
   def this(dummy: Boolean) = this(using BooleanAlgebra(0)())
-  override given structure: BooleanAlgebra.Impl[Int] = summon
+  override given structure: BooleanAlgebra.Impl[Element[Int], Int] = summon
   def variables = structure.ring.pp.variables
   @nowarn("msg=match may not be exhaustive")
   def function: Parser[Element[Int]] = ("mod") ~ ("(" ~> expr) ~ rep("," ~> expr) <~ ")" ^^ {
