@@ -1,11 +1,11 @@
 package scas.factors
 
 import scala.compiletime.deferred
-import scas.residue.growable.BooleanAlgebra.Element
+import Factors.Element
 import NormalForm.Impl
 
-class NormalForm[N](conj: Boolean)(using BooleanAlgebra.Impl[N]) extends Impl[N](conj) {
-  extension (x: Factors.Element[Element[N], Int]) {
+class NormalForm[T, N](conj: Boolean)(using BooleanAlgebra.Impl[T, N]) extends Impl[T, N](conj) {
+  extension (x: Element[T, Int]) {
     def isImpl = !conj && x.size == 2 && x.head._1.isNot && !x.last._1.isNot
     def isRevImpl = !conj && x.size == 2 && x.last._1.isNot && !x.head._1.isNot
     override def toCode(level: Level) = if x.isImpl then {
@@ -22,15 +22,15 @@ class NormalForm[N](conj: Boolean)(using BooleanAlgebra.Impl[N]) extends Impl[N]
 }
 
 object NormalForm {
-  trait Impl[N](conj: Boolean) extends Factors[Element[N], Int] {
-    given ring: BooleanAlgebra.Impl[N] = deferred
-    def empty = Map.empty[Element[N], Int]
-    def apply(x: Element[N], dummy: Boolean) = {
+  trait Impl[T, N](conj: Boolean) extends Factors[T, Int] {
+    given ring: BooleanAlgebra.Impl[T, N] = deferred
+    def empty = Map.empty[T, Int]
+    def apply(x: T, dummy: Boolean) = {
       val s = List(flip(x)).gb(true).reduce(false).foldLeft(one)((l, a) => l * fromRing(flip(a)))
       if s.contains(x) then fromRing(x) else s
     }
-    def flip(x: Element[N]) = if conj then !x else x
-    extension (x: Factors.Element[Element[N], Int]) {
+    def flip(x: T) = if conj then !x else x
+    extension (x: Element[T, Int]) {
       override def toCode(level: Level) = {
         val p = if x.size == 1 then level else if conj then Level.Multiplication else Level.Addition
         var s = ring.one.show

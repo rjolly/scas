@@ -9,7 +9,7 @@ import scas.variable.Variable
 import scas.base.Boolean
 import BooleanAlgebra.{Conv, Element}
 
-class BooleanAlgebra(using PolynomialWithGB[Element[Int], Boolean]) extends Conv {
+class BooleanAlgebra(using PolynomialWithGB[Element, Boolean]) extends Conv {
   def this(pp: PowerProduct) = this(using new scas.polynomial.tree.binary.mutable.Polynomial(using Boolean, pp))
   def this(variables: Variable*) = this(new Lexicographic(variables*))
   given instance: BooleanAlgebra = this
@@ -19,15 +19,15 @@ object BooleanAlgebra {
   def apply[S : Conversion[Variable]](s: S*) = new BooleanAlgebra(s.map(~_)*)
   def degreeReverse[S : Conversion[Variable]](s: S*) = new BooleanAlgebra(DegreeReverseLexicographic.binary(s*))
 
-  trait Impl extends scas.residue.BooleanAlgebra.Impl[Array[Int]] with Residue[Element[Int], Boolean] {
-    extension (x: Element[Int]) {
+  trait Impl[T] extends scas.residue.BooleanAlgebra.Impl[T, Array[Int]] with Residue[T, Boolean] {
+    extension (x: T) {
       override def defining = ring.defining(x)
     }
   }
 
-  abstract class Conv(using PolynomialWithGB[Element[Int], Boolean]) extends Impl with BooleanRing.Conv[Element[Int]] {
+  abstract class Conv(using PolynomialWithGB[Element, Boolean]) extends Impl[Element] with BooleanRing.Conv[Element] {
     def instance: Conv
   }
 
-  type Element[N] = scas.residue.BooleanAlgebra.Element[Array[N]]
+  type Element = scas.residue.BooleanAlgebra.Element[Array[Int]]
 }

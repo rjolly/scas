@@ -9,13 +9,13 @@ import scas.base.{BigInteger, Boolean}
 import BigInteger.given
 import BooleanAlgebra.{Impl, Element}
 
-open class BooleanAlgebra[N : {Numeric, ClassTag}](using PolynomialWithGB[Element[N], Boolean, N]) extends Impl[N] {
+open class BooleanAlgebra[N : {Numeric, ClassTag}](using PolynomialWithGB[Element[N], Boolean, N]) extends Impl[Element[N], N] {
   def this(pp: PowerProduct[N]) = this(using summon, summon, new scas.polynomial.tree.growable.PolynomialOverField(Boolean, pp))
   def this(degree: N)(variables: Variable*) = this(new Lexicographic(degree)(variables*))
 }
 
 object BooleanAlgebra {
-  trait Impl[N] extends scas.residue.BooleanAlgebra.Impl[Array[N]] with Residue[Element[N], Boolean, N] {
+  trait Impl[T, N] extends scas.residue.BooleanAlgebra.Impl[T, Array[N]] with Residue[T, Boolean, N] {
     override def extend(variables: Variable*): Unit = {
       super.extend(variables*)
       update(generators.drop(ring.pp.variables.length - variables.length).map(_.defining)*)
