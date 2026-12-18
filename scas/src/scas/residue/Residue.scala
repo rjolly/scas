@@ -71,7 +71,8 @@ object Residue {
   }
 
   class Conv[C, N : {Numeric, ClassTag}](using PolynomialWithGB[Element[C, Array[N]], C, Array[N]]) extends Impl[Element[C, Array[N]], C, Array[N]] with Ring.Conv[Element[C, Array[N]]] {
-    def this(ring: UniqueFactorizationDomain[C])(pp: PowerProduct[Array[N]]) = this(using summon, summon, new scas.polynomial.tree.mutable.PolynomialOverUFD(using ring, pp))
+    def this(factory: PolynomialWithGB[Element[C, Array[N]], C, Array[N]]) = this(using summon, summon, factory)
+    def this(ring: UniqueFactorizationDomain[C])(pp: PowerProduct[Array[N]]) = this(new scas.polynomial.tree.PolynomialOverUFD(using ring, pp))
     def this(degree: N)(ring: UniqueFactorizationDomain[C])(variables: Variable*) = this(ring)(new Lexicographic(degree)(variables*))
     given instance: Conv[C, N] = this
   }
