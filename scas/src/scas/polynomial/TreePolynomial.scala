@@ -51,8 +51,6 @@ trait TreePolynomial[C, M] extends Polynomial[Element[C, M], C, M] {
       }
       r
     }
-
-    override def sort = x
   }
 }
 
