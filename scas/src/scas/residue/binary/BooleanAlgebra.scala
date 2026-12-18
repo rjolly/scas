@@ -10,7 +10,7 @@ import scas.base.Boolean
 import BooleanAlgebra.{Conv, Element}
 
 class BooleanAlgebra(using PolynomialWithGB[Element, Boolean]) extends Conv {
-  def this(pp: PowerProduct) = this(using new scas.polynomial.tree.binary.mutable.Polynomial(using Boolean, pp))
+  def this(pp: PowerProduct) = this(using new scas.polynomial.tree.binary.Polynomial(using Boolean, pp))
   def this(variables: Variable*) = this(new Lexicographic(variables*))
   given instance: BooleanAlgebra = this
 }

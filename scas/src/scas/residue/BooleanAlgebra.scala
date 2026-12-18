@@ -13,7 +13,8 @@ import BigInteger.given
 import BooleanAlgebra.{Conv, Element}
 
 class BooleanAlgebra[N : {Numeric, ClassTag}](using PolynomialWithGB[Element[Array[N]], Boolean, Array[N]]) extends Conv[N] {
-  def this(pp: PowerProduct[Array[N]]) = this(using summon, summon, new scas.polynomial.tree.mutable.PolynomialOverField(using Boolean, pp))
+  def this(factory: PolynomialWithGB[Element[Array[N]], Boolean, Array[N]]) = this(using summon, summon, factory)
+  def this(pp: PowerProduct[Array[N]]) = this(new scas.polynomial.tree.PolynomialOverField(using Boolean, pp))
   def this(degree: N)(variables: Variable*) = this(new Lexicographic(degree)(variables*))
   given instance: BooleanAlgebra[N] = this
 }
@@ -24,6 +25,7 @@ object BooleanAlgebra {
   inline def sparseDegreeReverse[N : {Numeric, ClassTag}, S : Conversion[Variable]](degree: N)(s: S*) = new BooleanAlgebra(scas.power.sparse.Lexicographic.degreeReverse.inlined(degree)(s*))
   def binary = scas.residue.binary.BooleanAlgebra
   def array = scas.residue.array.BooleanAlgebra
+  def mutable = scas.residue.mutable.BooleanAlgebra
 
   trait Impl[T, M] extends Residue[T, Boolean, M] with BooleanRing[T] {
     init
