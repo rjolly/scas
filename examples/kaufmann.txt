@@ -15,14 +15,12 @@ val s = Array.ofDim[Element](m, m + n)
 
 val r = Residue.inlined(0)(BigInteger)((for i <- 0 until n yield Variable("a", 0, i))
 ++(for j <- 0 until m yield Variable("b", 0, j))
-++((for j <- 0 until m; i <- 0 to n yield if j > 0 && i > 0 then {
-  Array(Variable("c", 0, j, j + i), Variable("s", 0, j, j + i))
-} else Array(Variable("s", 0, j, j + i))).flatten)*)
+++((for j <- 0 until m; i <- 0 to n yield Array(Variable("c", 0, j, j + i), Variable("s", 0, j, j + i))).flatten)*)
 val q = Queue.from(r.generators)
 val a = for i <- 0 until n yield q.dequeue()
 val b = for j <- 0 until m yield q.dequeue()
 for j <- 0 until m ; i <- 0 to n do {
-  if j > 0 && i > 0 then c(j)(j + i) = q.dequeue()
+  c(j)(j + i) = q.dequeue()
   s(j)(j + i) = q.dequeue()
 }
 import r.given
