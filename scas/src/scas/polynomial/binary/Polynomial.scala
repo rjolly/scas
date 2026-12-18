@@ -7,7 +7,7 @@ import scas.base.BigInteger.given
 
 trait Polynomial[T, C] extends scas.polynomial.PolynomialOverField[T, C, Array[Int]] {
   given pp: PowerProduct = deferred
-  def apply(d: Int): T = this((pp.generator(d), ring.zero))
+  def apply(d: Int): T = this(pp.generator(d), ring.zero)
   override def normalize(x: T) = x
   override final def s_polynomial(x: T, y: T) = {
     if x.isDefining then {
@@ -26,8 +26,9 @@ trait Polynomial[T, C] extends scas.polynomial.PolynomialOverField[T, C, Array[I
       val m = pp.relaxed.convert(super.headPowerProduct(x))(pp)
       if x.isDefining then pp.relaxed.\(m)(2) else m
     }
-    @targetName("coef") override final def coefficient(y: T): T = this(x.coefficient(super.headPowerProduct(y)))
+    @targetName("coef") override final def coefficient(y: T) = this(x.coefficient(super.headPowerProduct(y)))
     override def coefficient(m: Array[Int]) = super.coefficient(x)(m)
+    override def degree = if x.isDefining then super.degree(x) * 2 else super.degree(x)
     override final def reduce(ys: T*) = {
       if x.isDefining then x
       else super.reduce(x)(ys.filterNot(_.isDefining)*)

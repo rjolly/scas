@@ -13,7 +13,7 @@ open class DegreeReverseLexicographic(val shift: Int)(val variables: Variable*) 
     val l = m * length
     var i = length - 1 + k
     var j = length - 1 + l
-    while i > 0 do {
+    while i > k do {
       i -= 1
       j -= 1
       if x(i) > y(j) then return -1
