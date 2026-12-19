@@ -32,10 +32,6 @@ trait PolynomialWithSugar[T, C, M] extends Polynomial[Element[T], C, M] {
       val (q, f) = y
       (p + q, max(e, f))
     }
-    @targetName("ppMultiplyRight") override final def %* (m: M) = {
-      val (p, e) = x
-      (p%* m, e + m.degree)
-    }
     override final def multiply(m: M, c: C) = {
       val (p, e) = x
       (p.multiply(m, c), e + m.degree)
