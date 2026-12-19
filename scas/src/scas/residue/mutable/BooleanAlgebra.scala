@@ -12,5 +12,5 @@ object BooleanAlgebra {
   def apply[N : {Numeric, ClassTag}](pp: PowerProduct[Array[N]]) = new scas.residue.BooleanAlgebra(new scas.polynomial.tree.mutable.PolynomialOverField(using Boolean, pp))
   def apply[N : {Numeric, ClassTag}, S : Conversion[Variable]](degree: N)(s: S*) = new scas.residue.BooleanAlgebra(degree)(s.map(~_)*)
   inline def degreeReverse[N : {Numeric, ClassTag}, S : Conversion[Variable]](degree: N)(s: S*) = this(DegreeReverseLexicographic.inlined(degree)(s*))
-  def binary = scas.residue.mutable.binary.BooleanAlgebra
+  val binary = scas.residue.mutable.binary.BooleanAlgebra
 }

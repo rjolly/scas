@@ -65,7 +65,7 @@ object Residue {
   def apply[C, N : {Numeric, ClassTag}, S : Conversion[Variable]](degree: N)(ring: UniqueFactorizationDomain[C])(s: S*) = new Conv(degree)(ring)(s.map(~_)*)
   inline def inlined[C, N : {Numeric, ClassTag}, S : Conversion[Variable]](degree: N)(ring: UniqueFactorizationDomain[C])(s: S*) = new Conv(ring)(Lexicographic.inlined(degree)(s*))
   inline def degreeReverse[C, N : {Numeric, ClassTag}, S : Conversion[Variable]](degree: N)(ring: UniqueFactorizationDomain[C])(s: S*) = new Conv(ring)(DegreeReverseLexicographic.inlined(degree)(s*))
-  def mutable = scas.residue.mutable.Residue
+  val mutable = scas.residue.mutable.Residue
 
   class Impl[T : ClassTag, C, M](using PolynomialWithGB[T, C, M]) extends Residue[T, C, M] {
     def this(ring: PolynomialWithGB[T, C, M]) = this(using summon, ring)

@@ -18,6 +18,6 @@ open class Lexicographic(val shift: Int)(val variables: Variable*) extends Power
 }
 
 object Lexicographic {
-  def binary = scas.power.compact.binary.Lexicographic
+  val binary = scas.power.compact.binary.Lexicographic
   def apply[S : Conversion[Variable]](shift: Int)(variables: S*) = new Lexicographic(shift)(variables.map(~_)*)
 }
