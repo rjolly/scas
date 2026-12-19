@@ -13,7 +13,7 @@ type Element = TreePolynomial.Element[BigInteger, Array[Int]]
 val c = Array.ofDim[Element](m, m + n)
 val s = Array.ofDim[Element](m, m + n)
 
-val r = Residue.inlined(0)(BigInteger)((for i <- 0 until n yield Variable("a", 0, i))
+val r = Residue.mutable.inlined(0)(BigInteger)((for i <- 0 until n yield Variable("a", 0, i))
 ++(for j <- 0 until m yield Variable("b", 0, j))
 ++((for j <- 0 until m; i <- 0 to n yield Array(Variable("c", 0, j, j + i), Variable("s", 0, j, j + i))).flatten)*)
 val q = Queue.from(r.generators)

@@ -65,13 +65,15 @@ object Residue {
   def apply[C, N : {Numeric, ClassTag}, S : Conversion[Variable]](degree: N)(ring: UniqueFactorizationDomain[C])(s: S*) = new Conv(degree)(ring)(s.map(~_)*)
   inline def inlined[C, N : {Numeric, ClassTag}, S : Conversion[Variable]](degree: N)(ring: UniqueFactorizationDomain[C])(s: S*) = new Conv(ring)(Lexicographic.inlined(degree)(s*))
   inline def degreeReverse[C, N : {Numeric, ClassTag}, S : Conversion[Variable]](degree: N)(ring: UniqueFactorizationDomain[C])(s: S*) = new Conv(ring)(DegreeReverseLexicographic.inlined(degree)(s*))
+  def mutable = scas.residue.mutable.Residue
 
   class Impl[T : ClassTag, C, M](using PolynomialWithGB[T, C, M]) extends Residue[T, C, M] {
     def this(ring: PolynomialWithGB[T, C, M]) = this(using summon, ring)
   }
 
   class Conv[C, N : {Numeric, ClassTag}](using PolynomialWithGB[Element[C, Array[N]], C, Array[N]]) extends Impl[Element[C, Array[N]], C, Array[N]] with Ring.Conv[Element[C, Array[N]]] {
-    def this(ring: UniqueFactorizationDomain[C])(pp: PowerProduct[Array[N]]) = this(using summon, summon, new scas.polynomial.tree.mutable.PolynomialOverUFD(using ring, pp))
+    def this(factory: PolynomialWithGB[Element[C, Array[N]], C, Array[N]]) = this(using summon, summon, factory)
+    def this(ring: UniqueFactorizationDomain[C])(pp: PowerProduct[Array[N]]) = this(new scas.polynomial.tree.PolynomialOverUFD(using ring, pp))
     def this(degree: N)(ring: UniqueFactorizationDomain[C])(variables: Variable*) = this(ring)(new Lexicographic(degree)(variables*))
     given instance: Conv[C, N] = this
   }
