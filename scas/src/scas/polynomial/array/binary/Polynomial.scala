@@ -67,6 +67,18 @@ object Polynomial {
         System.arraycopy(s, n * length, m, 0, length)
         (m, if n == 0 then a(n) else ring.one)
       }
+      override def multiply(m: Array[Int], c: C, dummy: Boolean) = {
+        val r = zero(x.size)
+        val Element(s, _, _) = x
+        val Element(t, _, size) = r
+        var i = 0
+        while i < x.size do {
+          pp.multiply(s, i, m, t)
+          size(0) += 1
+          i += 1
+        }
+        r
+      }
     }
   }
 }
