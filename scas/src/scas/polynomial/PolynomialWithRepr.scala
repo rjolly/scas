@@ -1,6 +1,5 @@
 package scas.polynomial
 
-import scala.annotation.targetName
 import scala.compiletime.deferred
 import scala.reflect.ClassTag
 import scas.module.ArrayModule
@@ -35,10 +34,6 @@ trait PolynomialWithRepr[T, C, M] extends Polynomial[Element[T], C, M] {
       val (p, e) = x
       val (q, f) = y
       (p + q, e + f)
-    }
-    @targetName("ppMultiplyRight") override def %* (m: M) = {
-      val (p, e) = x
-      (p%* m, e%* factory(m))
     }
     override def multiply(m: M, c: C) = {
       val (p, e) = x

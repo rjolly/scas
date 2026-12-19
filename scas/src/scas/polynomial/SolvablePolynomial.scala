@@ -68,13 +68,10 @@ trait SolvablePolynomial[T, C, M] extends Polynomial[T, C, M] {
   }
 
   extension (x: T) {
-    final override def multiply(m: M, c: C) = x%* m%* c
-
-    @targetName("ppMultiplyRight") final override def %* (m: M) = x.iterator.foldLeft(zero) { (l, r) =>
+    final override def multiply(m: M, c: C) = x.iterator.foldLeft(zero) { (l, r) =>
       val (s, _) = r
-      l + s%*%m
+      l + s%*%m%* c
     }
-    override def %* [U: Conversion[C]](y: U) = x.multiplyRight(~y)
   }
 
   extension (e: M) def %*%(f: M): T = {

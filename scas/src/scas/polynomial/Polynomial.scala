@@ -44,7 +44,7 @@ trait Polynomial[T : ClassTag, C, M] extends Ring[T] with AlgebraOverRing[T, C] 
       for (a, b) <- y.iterator do r = r.subtract(a, -b, z)
       r
     }
-    @targetName("ppMultiplyRight") def %* (m: M) = x.map((s, a) => (s * m, a))
+    @targetName("ppMultiplyRight") final def %* (m: M) = x.multiply(m, ring.one)
     override def %* [U: Conversion[C]](y: U) = x.multiplyRight(~y)
   }
   def normalize(x: T) = abs(x)
