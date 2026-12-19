@@ -4,7 +4,7 @@ import scas.util.{throws, checked}
 
 trait PolynomialOverUFD[T, C, M] extends scas.polynomial.PolynomialOverUFD[T, C, M] with Polynomial[T, C, M] {
   extension (x: T) {
-    override def _normalize = x._primitivePart._abs
+    override def _normalize = x._primitivePart
     override def divideRight(c: C) = checked {
       modifiable(x)._divideRight(c)
     }

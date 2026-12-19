@@ -29,9 +29,7 @@ trait Polynomial[T, C, M] extends scas.polynomial.Polynomial[T, C, M] {
       modifiable(x)._reduce(false, tail, ys*)._normalize
     }
 
-    def _normalize: T throws UnsupportedOperationException = x._abs
-
-    def _abs: T throws UnsupportedOperationException = x._multiplyRight(ring.fromInt(x.signum))
+    def _normalize: T throws UnsupportedOperationException = x
 
     final def _reduce(strict: Boolean, tail: Boolean, ys: T*): T throws UnsupportedOperationException = if tail then x._reduce(strict, ys*)._tailReduce(strict, ys*) else x._reduce(strict, ys*)
 

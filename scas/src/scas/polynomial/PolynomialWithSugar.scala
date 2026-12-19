@@ -10,9 +10,9 @@ trait PolynomialWithSugar[T, C, M] extends Polynomial[Element[T], C, M] {
   given factory: Polynomial[T, C, M] = deferred
   def apply(s: (M, C)*) = this(factory(s*))
   def apply(p: T) = (p, p.degree)
-  override final def normalize(x: Element[T]) = {
+  override final def normalize(x: Element[T], dummy: Boolean) = {
     val (p, e) = x
-    (factory.normalize(p), e)
+    (factory.normalize(p, dummy), e)
   }
   extension (x: Element[T]) {
     def underlying = {

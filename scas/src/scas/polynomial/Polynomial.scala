@@ -47,7 +47,8 @@ trait Polynomial[T : ClassTag, C, M] extends Ring[T] with AlgebraOverRing[T, C] 
     @targetName("ppMultiplyRight") final def %* (m: M) = x.multiply(m, ring.one)
     override def %* [U: Conversion[C]](y: U) = x.multiplyRight(~y)
   }
-  def normalize(x: T) = abs(x)
+  final def normalize(x: T): T = abs(normalize(x, false))
+  def normalize(x: T, dummy: Boolean) = x
   def s_polynomial(x: T, y: T) = {
     val (m, a) = x.head
     val (n, b) = y.head
@@ -168,8 +169,8 @@ trait Polynomial[T : ClassTag, C, M] extends Ring[T] with AlgebraOverRing[T, C] 
     }
 
     def reduce(ys: T*): T = x.reduce(false, ys*)
-    def tailReduce(ys: T*): T = normalize(x.tailReduce(false, ys*))
-    def mainReduce(tail: Boolean, ys: T*) = normalize(x.reduce(false, tail, ys*))
+    def tailReduce(ys: T*): T = normalize(x.tailReduce(false, ys*), false)
+    def mainReduce(tail: Boolean, ys: T*) = normalize(x.reduce(false, tail, ys*), false)
     final def reduce(strict: Boolean, tail: Boolean, ys: T*): T = if tail then x.reduce(strict, ys*).tailReduce(strict, ys*) else x.reduce(strict, ys*)
     def remainder(ys: T*) = x.reduce(true, true, ys*)
 

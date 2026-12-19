@@ -14,9 +14,9 @@ trait PolynomialWithSignature[T, C, M] extends Polynomial[Element[T, M], C, M] {
   def apply(p: T, n: Int) = (p, module.generator(pp.nbvars + n))
   def apply(s: (M, C)*) = this(factory(s*))
   def apply(p: T) = (p, module.one)
-  override final def normalize(x: Element[T, M]) = {
+  override final def normalize(x: Element[T, M], dummy: Boolean) = {
     val (p, e) = x
-    (factory.normalize(p), e)
+    (factory.normalize(p, dummy), e)
   }
   extension (x: Element[T, M]) {
     def underlying = {

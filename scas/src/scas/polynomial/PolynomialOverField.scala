@@ -5,7 +5,7 @@ import scas.structure.{Field, Algebra}
 
 trait PolynomialOverField[T, C, M] extends Polynomial[T, C, M] with Algebra[T, C] {
   given ring: Field[C] = deferred
-  override def normalize(x: T) = abs(monic(x))
+  override def normalize(x: T, dummy: Boolean) = monic(x)
   def monic(x: T) = if x.isZero then zero else x%/ x.headCoefficient
   extension (x: T) {
     override def reduce(ys: T*) = super.reduce(x)(ys*)

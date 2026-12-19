@@ -8,7 +8,7 @@ import scas.base.BigInteger.given
 trait Polynomial[T, C] extends scas.polynomial.PolynomialOverField[T, C, Array[Int]] {
   given pp: PowerProduct = deferred
   def apply(d: Int): T = this(pp.generator(d), ring.zero)
-  override def normalize(x: T) = x
+  override def normalize(x: T, dummy: Boolean) = x
   override final def s_polynomial(x: T, y: T) = {
     if x.isDefining then {
       if y.isDefining then ???

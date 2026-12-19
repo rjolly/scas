@@ -6,7 +6,7 @@ import scas.base.Boolean.given
 
 trait PolynomialOverUFD[T, C, M] extends Polynomial[T, C, M] {
   given ring: UniqueFactorizationDomain[C] = deferred
-  override def normalize(x: T) = abs(primitivePart(x))
+  override def normalize(x: T, dummy: Boolean) = primitivePart(x)
   extension (x: T) {
     override def factorOf(s: M, a: C, strict: Boolean) = {
       val (t, b) = x.head
