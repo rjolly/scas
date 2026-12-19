@@ -3,7 +3,7 @@ package scas.residue.binary
 import scas.structure.BooleanRing
 import scas.polynomial.binary.PolynomialWithGB
 import scas.power.compact.binary.{PowerProduct, Lexicographic}
-import scas.power.compact.degree.DegreeReverseLexicographic
+import scas.power.compact.degree.binary.DegreeReverseLexicographic
 import scas.util.{Conversion, unary_~}
 import scas.variable.Variable
 import scas.base.Boolean
@@ -17,7 +17,7 @@ class BooleanAlgebra(using PolynomialWithGB[Element, Boolean]) extends Conv {
 
 object BooleanAlgebra {
   def apply[S : Conversion[Variable]](s: S*) = new BooleanAlgebra(s.map(~_)*)
-  def degreeReverse[S : Conversion[Variable]](s: S*) = new BooleanAlgebra(DegreeReverseLexicographic.binary(s*))
+  def degreeReverse[S : Conversion[Variable]](s: S*) = new BooleanAlgebra(DegreeReverseLexicographic(s*))
 
   trait Impl[T] extends scas.residue.BooleanAlgebra.Impl[T, Array[Int]] with Residue[T, Boolean] {
     extension (x: T) {

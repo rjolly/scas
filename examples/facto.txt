@@ -1,6 +1,6 @@
 import java.util.Random
 import scala.collection.mutable.{ArrayBuffer, Queue}
-import scas.residue.BooleanAlgebra
+import scas.residue.array.binary.BooleanAlgebra
 import scas.prettyprint.Show.given
 import scas.variable.Variable
 
@@ -15,11 +15,11 @@ for i <- 0 until m + n do {
   o >>= 1
 }
 println(p.toList)
-type Element = BooleanAlgebra.Element[Array[Int]]
+type Element = BooleanAlgebra.Element
 val c = Array.ofDim[Element](m, m + n)
 val s = Array.ofDim[Element](m, m + n)
 
-val r = BooleanAlgebra.binary((for i <- 0 until n yield Variable("a", 0, i))
+val r = BooleanAlgebra((for i <- 0 until n yield Variable("a", 0, i))
 ++(for j <- 0 until m yield Variable("b", 0, j))
 ++(for j <- 0 until m; i <- 0 to n yield Variable("c", 0, j, j + i))
 ++(for j <- 0 until m; i <- 0 to n yield Variable("s", 0, j, j + i))*)

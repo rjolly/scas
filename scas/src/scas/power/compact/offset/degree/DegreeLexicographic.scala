@@ -24,6 +24,5 @@ open class DegreeLexicographic(val shift: Int)(val variables: Variable*) extends
 }
 
 object DegreeLexicographic {
-  def binary = scas.power.compact.offset.degree.binary.DegreeLexicographic
   def apply[S : Conversion[Variable]](shift: Int)(variables: S*) = new DegreeLexicographic(shift)(variables.map(~_)*)
 }

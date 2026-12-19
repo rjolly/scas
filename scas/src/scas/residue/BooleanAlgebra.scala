@@ -23,7 +23,6 @@ object BooleanAlgebra {
   def apply[N : {Numeric, ClassTag}, S : Conversion[Variable]](degree: N)(s: S*) = new BooleanAlgebra(degree)(s.map(~_)*)
   inline def degreeReverse[N : {Numeric, ClassTag}, S : Conversion[Variable]](degree: N)(s: S*) = new BooleanAlgebra(DegreeReverseLexicographic.inlined(degree)(s*))
   inline def sparseDegreeReverse[N : {Numeric, ClassTag}, S : Conversion[Variable]](degree: N)(s: S*) = new BooleanAlgebra(scas.power.sparse.Lexicographic.degreeReverse.inlined(degree)(s*))
-  def binary = scas.residue.binary.BooleanAlgebra
 
   trait Impl[T, M] extends Residue[T, Boolean, M] with BooleanRing[T] {
     init

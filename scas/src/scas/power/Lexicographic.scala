@@ -12,7 +12,7 @@ class Lexicographic[N : {Numeric, ClassTag}](degree: N)(val variables: Variable*
 
 object Lexicographic {
   def apply[N : {Numeric, ClassTag}, S : Conversion[Variable]](degree: N)(variables: S*) = new Conv(degree)(variables.map(~_)*)
-  def degreeReverse = scas.power.degree.DegreeReverseLexicographic
+  val degreeReverse = scas.power.degree.DegreeReverseLexicographic
 
   @nowarn("msg=New anonymous class definition will be duplicated at each inline site") inline def inlined[N : {Numeric, ClassTag}, S : Conversion[Variable]](degree: N)(variables: S*): Lexicographic[N] = new Lexicographic(degree)(variables.map(~_)*) {
     override def compare(x: Array[N], y: Array[N]) = {
