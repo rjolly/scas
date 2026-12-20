@@ -6,6 +6,9 @@ import scas.util.{throws, checked}
 
 trait Polynomial[T, C, M] extends scas.polynomial.Polynomial[T, C, M] {
   def modifiable(x: T): T
+  override def normalize(x: T, dummy: Boolean) = checked {
+    modifiable(x)._normalize
+  }
   extension (x: T) {
     override def subtract(y: T) = checked {
       modifiable(x)._subtract(pp.one, ring.one, y)
@@ -83,7 +86,7 @@ trait Polynomial[T, C, M] extends scas.polynomial.Polynomial[T, C, M] {
 
     def _reduce(m: M, a: C, y: T, b: C, strict: Boolean): T throws UnsupportedOperationException = x._multiplyRight(b)._subtract(m, a, y)
 
-    override def reduce(m: M, a: C, y: T, b: C): T = checked {
+    override def reduce(m: M, a: C, y: T, b: C) = checked {
       modifiable(x)._reduce(m, a, y, b, false)
     }
 

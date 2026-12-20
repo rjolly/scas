@@ -4,7 +4,7 @@ import scala.compiletime.deferred
 import scas.base.BigInteger.{max, given}
 import scas.polynomial.PolynomialWithSugar.Element
 
-trait PolynomialWithSugar[T, C, M] extends scas.polynomial.PolynomialWithSugar[T, C, M] with Polynomial[Element[T], C, M] {
+trait PolynomialWithSugar[T, C, M] extends Polynomial[Element[T], C, M] with scas.polynomial.PolynomialWithSugar[T, C, M] {
   given factory: Polynomial[T, C, M] = deferred
   def modifiable(x: Element[T]) = {
     val (p, e) = x
