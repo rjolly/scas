@@ -9,6 +9,7 @@ object scas extends ScalaModule with PublishModule {
   def scalaVersion = sys.props("dottyVersion")
   def mvnDeps = Seq(
     mvn"org.scala-lang.modules:scala-parallel-collections_3:1.2.0"
+    mvn"com.softwaremill.ox:core_3:1.1.3"
   )
   object application extends ScalaModule with PublishModule {
     def publishVersion = scas.publishVersion
