@@ -1,7 +1,7 @@
 package scas.util
 
 import scala.concurrent.{Await, ExecutionContext, Future}
-import scala.concurrent.duration.Duration
+import scala.concurrent.duration.DurationInt
 
 extension [U](x: U)
   def unary_~[T](using c: U => T) = c(x)
@@ -20,4 +20,4 @@ def checked[R, E <: Exception](f: R throws E) = {
 given ExecutionContext = ExecutionContext.global
 
 extension[T](s: Future[T])
-  def await = Await.result(s, Duration.Inf)
+  def await = Await.result(s, 1.seconds)
