@@ -1,7 +1,7 @@
 package scas.polynomial.list
 
+import scas.structure.Field
 import scas.power.PowerProduct
-import scas.structure.commutative.Field
 import scas.polynomial.PolynomialOverFieldWithGB
 import scas.polynomial.ListPolynomial.Element
 
