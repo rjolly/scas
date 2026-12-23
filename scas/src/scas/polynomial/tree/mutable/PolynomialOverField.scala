@@ -1,7 +1,7 @@
 package scas.polynomial.tree.mutable
 
-import scas.structure.Field
 import scas.power.PowerProduct
+import scas.structure.commutative.Field
 import scas.polynomial.mutable.PolynomialOverFieldWithGB
 import scas.polynomial.TreePolynomial.Element
 

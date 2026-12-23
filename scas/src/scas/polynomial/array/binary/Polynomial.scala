@@ -2,7 +2,8 @@ package scas.polynomial.array.binary
 
 import scala.compiletime.deferred
 import scala.reflect.ClassTag
-import scas.structure.{Ring, Field}
+import scas.structure.Ring
+import scas.structure.commutative.Field
 import scas.power.compact.offset.binary.PowerProduct
 import scas.polynomial.ArrayPolynomial
 import ArrayPolynomial.Element

@@ -1,6 +1,7 @@
 package scas.polynomial.tree.binary.mutable
 
-import scas.structure.{Ring, Field}
+import scas.structure.Ring
+import scas.structure.commutative.Field
 import scas.power.compact.binary.PowerProduct
 import scas.polynomial.mutable.TreePolynomial
 import scas.polynomial.TreePolynomial.Element
