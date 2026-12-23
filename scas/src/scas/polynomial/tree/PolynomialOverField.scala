@@ -2,7 +2,7 @@ package scas.polynomial.tree
 
 import scas.structure.Field
 import scas.power.PowerProduct
-import scas.polynomial.PolynomialWithGB
+import scas.polynomial.PolynomialOverFieldWithGB
 import scas.polynomial.TreePolynomial.Element
 import PolynomialOverField.Conv
 
@@ -11,5 +11,5 @@ class PolynomialOverField[C : Field, M : PowerProduct] extends Conv[C, M] {
 }
 
 object PolynomialOverField {
-  trait Conv[C, M] extends Polynomial.Conv[C, M] with PolynomialWithGB[Element[C, M], C, M] with scas.polynomial.PolynomialOverField[Element[C, M], C, M]
+  trait Conv[C, M] extends Polynomial.Conv[C, M] with PolynomialOverFieldWithGB[Element[C, M], C, M]
 }
