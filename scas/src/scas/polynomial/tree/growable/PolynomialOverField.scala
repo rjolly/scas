@@ -4,7 +4,7 @@ import scala.reflect.ClassTag
 import scas.math.Numeric
 import scas.power.growable.PowerProduct
 import scas.power.ConvertablePowerProduct
-import scas.structure.Field
+import scas.structure.commutative.Field
 import scas.polynomial.TreePolynomial.Element
 import scas.polynomial.tree.PolynomialOverField.Conv
 

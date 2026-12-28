@@ -1,7 +1,7 @@
 package scas.polynomial.binary
 
 import scala.compiletime.deferred
-import scas.structure.Field
+import scas.structure.commutative.Field
 import scas.polynomial.gb.SignatureEngine
 import scas.power.compact.binary.PowerProduct
 import PolynomialWithSignature.Element

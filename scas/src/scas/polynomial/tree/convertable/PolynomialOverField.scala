@@ -2,7 +2,7 @@ package scas.polynomial.tree.convertable
 
 import scala.reflect.ClassTag
 import scas.math.Numeric
-import scas.structure.Field
+import scas.structure.commutative.Field
 import scas.power.{ConvertablePowerProduct as PowerProduct}
 import scas.polynomial.{ConvertablePolynomial as Polynomial}
 import scas.polynomial.TreePolynomial.Element
