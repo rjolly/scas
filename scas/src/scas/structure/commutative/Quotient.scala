@@ -62,11 +62,6 @@ trait Quotient[T] extends Field[Element[T]] {
     val Element(n, d) = x
     Element(d, n)
   }
-  override def gcd(x: Element[T], y: Element[T]) = {
-    val Element(a, b) = x
-    val Element(c, d) = y
-    Element(ring.gcd(a, c), ring.lcm(b, d))
-  }
   override def abs(x: Element[T]) = {
     val Element(n, d) = x
     Element(ring.abs(n), d)

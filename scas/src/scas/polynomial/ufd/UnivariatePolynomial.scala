@@ -1,7 +1,6 @@
 package scas.polynomial.ufd
 
 import scala.reflect.ClassTag
-import scala.annotation.tailrec
 import scas.structure.commutative.{EuclidianDomain, Field}
 import scas.power.PowerProduct
 import scas.polynomial.PolynomialWithRepr
@@ -10,7 +9,6 @@ import UnivariatePolynomial.WithRepr
 
 trait UnivariatePolynomial[T : ClassTag, C, M] extends PolynomialWithModInverse[T, C, M] with EuclidianDomain[T] {
   override def gcd(x: T, y: T) = normalize(gcd1(x, y))
-  @tailrec final def gcd1(x: T, y: T): T = if y.isZero then x else gcd1(y, x.reduce(y))
   given s: WithRepr[T, C, M] = new WithRepr(using this)(2)
   override def egcd(x: T, y: T) = {
     val (p, e) = s.gcd(s(x, 0), s(y, 1))
