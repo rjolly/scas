@@ -23,7 +23,7 @@ trait PolynomialOverUFD[T, C, M] extends scas.polynomial.PolynomialOverUFD[T, C,
         if y.factorOf(s, a, true) then {
           val (t, b) = y.head
           val c = this(s / t, a / b)
-          (x - c * y).divideAndRemainder(s, c + q, y)
+          (x - y * c).divideAndRemainder(s, c + q, y)
         } else if xs.hasNext then {
           val (s, _) = xs.next()
           x.divideAndRemainder(s, q, y)

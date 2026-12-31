@@ -35,6 +35,11 @@ trait PolynomialWithRepr[T, C, M] extends Polynomial[Element[T], C, M] {
       val (q, f) = y
       (p + q, e + f)
     }
+    override final def multiply(y: Element[T]) = {
+      val (p, e) = x
+      val (q, f) = y
+      (p * q, e%* q)
+    }
     override final def multiply(m: M, c: C) = {
       val (p, e) = x
       (p.multiply(m, c), e%* factory(m, c))
