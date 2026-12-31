@@ -48,7 +48,7 @@ trait PolynomialOverUFD[T, C, M] extends scas.polynomial.PolynomialOverUFD[T, C,
     val (c, p) = contentAndPrimitivePart(x)
     factors(p) * ring.factorize(c).map((a, b) => (this(a), b))
   }
-  def squarefree(x: T) = x / generators.foldLeft(x)((l, r) => gcd(l, x.derivative(r)))
+  def squarefree(x: T) = x / generators.foldLeft(x)((l, r) => gcd(x.derivative(r), l))
 
   extension (ring: UniqueFactorizationDomain[C]) def apply(s: T*) = {
     same(s*)

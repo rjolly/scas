@@ -26,7 +26,7 @@ trait PolynomialOverUFD[T, C, M] extends Polynomial[T, C, M] {
   }
   def content(x: T) = x.iterator.foldLeft(ring.zero) { (l, r) =>
     val (_, a) = r
-    ring.gcd(l, a)
+    ring.gcd(a, l)
   }
   def contentAndPrimitivePart(x: T) = if x.isZero then (ring.zero, zero) else {
     val c = content(x)
