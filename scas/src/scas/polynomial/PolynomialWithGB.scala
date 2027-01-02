@@ -13,9 +13,7 @@ trait PolynomialWithGB[T, C, M] extends Polynomial[T, C, M] {
     def suggb(fussy: Boolean, tail: Boolean) = sugar.gb(xs)(fussy, tail)
     def siggb(fussy: Boolean, tail: Boolean) = signature(xs.size).gb(xs)(fussy, tail)
     def reduce(dummy: Boolean): List[T] = xs.reduce(xs*)
-    def reduce(ys: T*): List[T] = xs.map { x =>
-      x.tailReduce(ys*)
-    }
+    def reduce(ys: T*): List[T] = xs.map(_.tailReduce(ys*))
   }
   def gb(xs: T*) = xs.toList.gb
   def sugar: PolynomialWithSugar[T, C, M] = new WithSugar(using this)

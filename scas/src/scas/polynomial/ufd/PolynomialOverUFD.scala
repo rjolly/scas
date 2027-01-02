@@ -11,23 +11,17 @@ trait PolynomialOverUFD[T, C, M] extends scas.polynomial.PolynomialOverUFD[T, C,
     def divideAndRemainder(y: T) = {
       if y.isZero then throw new ArithmeticException("Polynomial divide by zero")
       else if x.isZero then (zero, x)
-      else {
-        val (s, _) = x.head
-        x.divideAndRemainder(s, zero, y)
-      }
+      else x.divideAndRemainder(x.headPowerProduct, false, zero, y)
     }
-    @tailrec final def divideAndRemainder(m: M, q: T, y: T): (T, T) = {
-      val xs = x.iterator(m)
+    @tailrec final def divideAndRemainder(m: M, skip: Boolean, q: T, y: T): (T, T) = {
+      val xs = x.iterator(m, skip)
       if xs.hasNext then {
         val (s, a) = xs.next()
         if y.factorOf(s, a, true) then {
           val (t, b) = y.head
           val c = this(s / t, a / b)
-          (x - y * c).divideAndRemainder(s, c + q, y)
-        } else if xs.hasNext then {
-          val (s, _) = xs.next()
-          x.divideAndRemainder(s, q, y)
-        } else (q, x)
+          (x - y * c).divideAndRemainder(s, true, c + q, y)
+        } else x.divideAndRemainder(s, true, q, y)
       } else (q, x)
     }
     def coefficients(y: T): List[T] = coefficients(y, List.empty)

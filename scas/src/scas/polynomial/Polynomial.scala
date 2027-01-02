@@ -124,6 +124,11 @@ trait Polynomial[T : ClassTag, C, M] extends Ring[T] with AlgebraOverRing[T, C] 
 
     def iterator(m: M): Iterator[(M, C)] = x.iterator.dropWhile((s, _) => s > m)
 
+    def iterator(m: M, skip: Boolean): Iterator[(M, C)] = x.iterator(m) match {
+      case it if skip => it.dropWhile((s, _) => s >< m)
+      case it => it
+    }
+
     def partition(p: ((M, C)) => Boolean) = {
       val (a, b) = x.toSeq.partition(p)
       (this(a*), this(b*))
@@ -171,7 +176,7 @@ trait Polynomial[T : ClassTag, C, M] extends Ring[T] with AlgebraOverRing[T, C] 
     def reduce(ys: T*): T = x.reduce(false, ys*)
     def tailReduce(ys: T*): T = normalize(x.tailReduce(false, ys*), false)
     def mainReduce(tail: Boolean, ys: T*) = normalize(x.reduce(false, tail, ys*), false)
-    final def reduce(strict: Boolean, tail: Boolean, ys: T*): T = if tail then x.reduce(strict, ys*).tailReduce(strict, ys*) else x.reduce(strict, ys*)
+    final def reduce(strict: Boolean, tail: Boolean, ys: T*): T = if tail then if x.isZero then x else x.reduce(strict, x.headPowerProduct, ys*) else x.reduce(strict, ys*)
     def remainder(ys: T*) = x.reduce(true, true, ys*)
 
     @tailrec final def reduce(strict: Boolean, ys: T*): T = {
@@ -193,18 +198,20 @@ trait Polynomial[T : ClassTag, C, M] extends Ring[T] with AlgebraOverRing[T, C] 
       (t | s)
     }
 
-    final def tailReduce(strict: Boolean, ys: T*): T = if x.isZero then x else x.reduce(strict, x.headPowerProduct, ys*)
+    final def tailReduce(strict: Boolean, ys: T*): T = x.reduce(strict, x.headPowerProduct, true, ys*)
 
-    @tailrec final def reduce(strict: Boolean, m: M, ys: T*): T = {
-      val xs = x.iterator(m).dropWhile((s, _) => s >< m)
+    final def reduce(strict: Boolean, m: M, ys: T*): T = x.reduce(strict, m, false, ys*)
+
+    @tailrec final def reduce(strict: Boolean, m: M, skip: Boolean, ys: T*): T = {
+      val xs = x.iterator(m, skip)
       if xs.hasNext then {
         val (s, a) = xs.next()
         ys.find(_.factorOf(s, a, strict)) match {
           case Some(y) => {
             val (t, b) = y.head
-            x.reduce(s / t, a, y, b, strict).reduce(strict, s, ys*)
+            x.reduce(s / t, a, y, b, strict).reduce(strict, s, true, ys*)
           }
-          case None => x.reduce(strict, s, ys*)
+          case None => x.reduce(strict, s, true, ys*)
         }
       } else x
     }

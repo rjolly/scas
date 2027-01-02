@@ -34,7 +34,7 @@ trait Polynomial[T, C, M] extends scas.polynomial.Polynomial[T, C, M] {
 
     def _normalize: T throws UnsupportedOperationException = x
 
-    final def _reduce(strict: Boolean, tail: Boolean, ys: T*): T throws UnsupportedOperationException = if tail then x._reduce(strict, ys*)._tailReduce(strict, ys*) else x._reduce(strict, ys*)
+    final def _reduce(strict: Boolean, tail: Boolean, ys: T*): T throws UnsupportedOperationException = if tail then if x.isZero then x else x._reduce(strict, x.headPowerProduct, ys*) else x._reduce(strict, ys*)
 
     override def remainder(ys: T*) = checked {
       modifiable(x)._reduce(true, true, ys*)
@@ -54,18 +54,20 @@ trait Polynomial[T, C, M] extends scas.polynomial.Polynomial[T, C, M] {
       } else x
     }
 
-    final def _tailReduce(strict: Boolean, ys: T*): T throws UnsupportedOperationException = if x.isZero then x else x._reduce(strict, x.headPowerProduct, ys*)
+    final def _tailReduce(strict: Boolean, ys: T*): T throws UnsupportedOperationException = x._reduce(strict, x.headPowerProduct, true, ys*)
 
-    @tailrec final def _reduce(strict: Boolean, m: M, ys: T*): T throws UnsupportedOperationException = {
-      val xs = x.iterator(m).dropWhile((s, _) => s >< m)
+    final def _reduce(strict: Boolean, m: M, ys: T*): T throws UnsupportedOperationException = x._reduce(strict, m, false, ys*)
+
+    @tailrec final def _reduce(strict: Boolean, m: M, skip: Boolean, ys: T*): T throws UnsupportedOperationException = {
+      val xs = x.iterator(m, skip)
       if xs.hasNext then {
         val (s, a) = xs.next()
         ys.find(_.factorOf(s, a, strict)) match {
           case Some(y) => {
             val (t, b) = y.head
-            x._reduce(s / t, a, y, b, strict)._reduce(strict, s, ys*)
+            x._reduce(s / t, a, y, b, strict)._reduce(strict, s, true, ys*)
           }
-          case None => x._reduce(strict, s, ys*)
+          case None => x._reduce(strict, s, true, ys*)
         }
       } else x
     }
