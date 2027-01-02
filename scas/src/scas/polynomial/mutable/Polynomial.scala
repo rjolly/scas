@@ -54,19 +54,10 @@ trait Polynomial[T, C, M] extends scas.polynomial.Polynomial[T, C, M] {
       } else x
     }
 
-    final def _tailReduce(strict: Boolean, ys: T*): T throws UnsupportedOperationException = {
-      val xs = x.iterator
-      if xs.hasNext then {
-        val (s, _) = xs.next()
-        if xs.hasNext then {
-          val (s, _) = xs.next()
-          x._reduce(strict, s, ys*)
-        } else x
-      } else x
-    }
+    final def _tailReduce(strict: Boolean, ys: T*): T throws UnsupportedOperationException = if x.isZero then x else x._reduce(strict, x.headPowerProduct, ys*)
 
     @tailrec final def _reduce(strict: Boolean, m: M, ys: T*): T throws UnsupportedOperationException = {
-      val xs = x.iterator(m)
+      val xs = x.iterator(m).dropWhile((s, _) => s >< m)
       if xs.hasNext then {
         val (s, a) = xs.next()
         ys.find(_.factorOf(s, a, strict)) match {
@@ -74,12 +65,7 @@ trait Polynomial[T, C, M] extends scas.polynomial.Polynomial[T, C, M] {
             val (t, b) = y.head
             x._reduce(s / t, a, y, b, strict)._reduce(strict, s, ys*)
           }
-          case None => {
-            if xs.hasNext then {
-              val (s, _) = xs.next()
-              x._reduce(strict, s, ys*)
-            } else x
-          }
+          case None => x._reduce(strict, s, ys*)
         }
       } else x
     }

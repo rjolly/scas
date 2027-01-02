@@ -193,19 +193,10 @@ trait Polynomial[T : ClassTag, C, M] extends Ring[T] with AlgebraOverRing[T, C] 
       (t | s)
     }
 
-    final def tailReduce(strict: Boolean, ys: T*): T = {
-      val xs = x.iterator
-      if xs.hasNext then {
-        val (s, _) = xs.next()
-        if xs.hasNext then {
-          val (s, _) = xs.next()
-          x.reduce(strict, s, ys*)
-        } else x
-      } else x
-    }
+    final def tailReduce(strict: Boolean, ys: T*): T = if x.isZero then x else x.reduce(strict, x.headPowerProduct, ys*)
 
     @tailrec final def reduce(strict: Boolean, m: M, ys: T*): T = {
-      val xs = x.iterator(m)
+      val xs = x.iterator(m).dropWhile((s, _) => s >< m)
       if xs.hasNext then {
         val (s, a) = xs.next()
         ys.find(_.factorOf(s, a, strict)) match {
@@ -213,12 +204,7 @@ trait Polynomial[T : ClassTag, C, M] extends Ring[T] with AlgebraOverRing[T, C] 
             val (t, b) = y.head
             x.reduce(s / t, a, y, b, strict).reduce(strict, s, ys*)
           }
-          case None => {
-            if xs.hasNext then {
-              val (s, _) = xs.next()
-              x.reduce(strict, s, ys*)
-            } else x
-          }
+          case None => x.reduce(strict, s, ys*)
         }
       } else x
     }
